@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:models="clr-namespace:ReBook.Maui.Services"
+             x:Class="ReBook.Maui.Views.Main.CartPage"
+             x:DataType="viewmodels:CartViewModel">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="16" ColumnDefinitions="*, Auto">
+            <Label Grid.Column="0" Text="Giỏ hàng của bạn" FontFamily="InterBold" FontSize="20" TextColor="{StaticResource Gray900}" VerticalOptions="Center"/>
+            <Label Grid.Column="1" Text="{Binding Items.Count, StringFormat='{0} Sản phẩm'}" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Empty State -->
+        <VerticalStackLayout Grid.Row="1" IsVisible="{Binding IsEmpty}" VerticalOptions="Center" HorizontalOptions="Center" Spacing="16">
+            <Label FontFamily="MaterialSymbols" Text="shopping_cart" FontSize="64" TextColor="{StaticResource Gray400}" HorizontalOptions="Center" />
+            <Label Text="Giỏ hàng trống" FontFamily="InterMedium" FontSize="18" TextColor="{StaticResource Gray600}" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- Cart Items -->
+        <CollectionView Grid.Row="1" IsVisible="{Binding HasItems}" ItemsSource="{Binding GroupedItems}" IsGrouped="True">
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="viewmodels:SellerGroup">
+                    <HorizontalStackLayout Padding="16,8" Spacing="8" VerticalOptions="Center">
+                        <Label FontFamily="MaterialSymbols" Text="storefront" FontSize="20" TextColor="{StaticResource PrimaryDark}" VerticalOptions="Center" />
+                        <Label Text="{Binding SellerName, StringFormat='Người bán: {0}'}" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray900}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CartItem">
+                    <Border Stroke="Transparent" BackgroundColor="White" Margin="16,0,16,16" Padding="12" StrokeShape="RoundRectangle 12">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.04" />
+                        </Border.Shadow>
+                        <Grid ColumnDefinitions="80, *" ColumnSpacing="12">
+                            <Border Grid.Column="0" Stroke="Transparent" StrokeShape="RoundRectangle 8" HeightRequest="100" BackgroundColor="{StaticResource Gray200}">
+                                <Image Source="{Binding BookImageUrl}" Aspect="AspectFill" />
+                            </Border>
+                            <Grid Grid.Column="1" RowDefinitions="Auto, Auto, *">
+                                <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0" Text="{Binding BookTitle}" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" MaxLines="2" LineBreakMode="TailTruncation" />
+                                    <Border Grid.Column="1" Stroke="Transparent" BackgroundColor="Transparent" Padding="4" Margin="0,-4,-4,0" VerticalOptions="Start">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CartViewModel}}, Path=RemoveItemCommand}" CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label FontFamily="MaterialSymbols" Text="delete" FontSize="20" TextColor="{StaticResource Gray400}" />
+                                    </Border>
+                                </Grid>
+                                <Label Grid.Row="1" Text="{Binding ConditionText}" FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray600}" Margin="0,4,0,0" />
+                                
+                                <Grid Grid.Row="2" ColumnDefinitions="*, Auto" VerticalOptions="End">
+                                    <Label Grid.Column="0" Text="{Binding Price, StringFormat='{0:N0} đ'}" FontFamily="InterBold" FontSize="16" TextColor="{StaticResource PrimaryDark}" VerticalOptions="Center" />
+                                    
+                                    <Border Grid.Column="1" Stroke="{StaticResource Gray200}" BackgroundColor="White" StrokeShape="RoundRectangle 20" Padding="8,4">
+                                        <HorizontalStackLayout Spacing="16" VerticalOptions="Center">
+                                            <Label FontFamily="MaterialSymbols" Text="remove" FontSize="16" TextColor="{StaticResource Gray600}">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CartViewModel}}, Path=DecreaseQuantityCommand}" CommandParameter="{Binding .}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
+                                            <Label Text="{Binding Quantity}" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray900}" />
+                                            <Label FontFamily="MaterialSymbols" Text="add" FontSize="16" TextColor="{StaticResource Gray600}">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CartViewModel}}, Path=IncreaseQuantityCommand}" CommandParameter="{Binding .}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Bottom Checkout Bar -->
+        <Border Grid.Row="2" IsVisible="{Binding HasItems}" Stroke="Transparent" BackgroundColor="{StaticResource PrimaryDark}" Padding="16" StrokeShape="RoundRectangle 20,20,0,0">
+            <Grid ColumnDefinitions="*, Auto">
+                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                    <Label Text="Tạm tính" FontFamily="InterRegular" FontSize="12" TextColor="#A5D6A7" />
+                    <Label Text="{Binding TotalAmount, StringFormat='{0:N0} đ'}" FontFamily="InterBold" FontSize="20" TextColor="White" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Thanh toán ngay" FontFamily="InterSemiBold" BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="8" Padding="16,0" HeightRequest="44" Command="{Binding CheckoutCommand}" />
+            </Grid>
+        </Border>
+    </Grid>
+
+</ContentView>

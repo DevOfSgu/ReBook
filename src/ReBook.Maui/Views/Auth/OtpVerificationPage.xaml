@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReBook.Maui.ViewModels.Auth"
+             x:Class="ReBook.Maui.Views.Auth.OtpVerificationPage"
+             BackgroundColor="{StaticResource PageBackground}"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+             x:DataType="viewmodels:OtpVerificationViewModel">
+
+    <Grid>
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="24,50,24,40" HorizontalOptions="Fill">
+
+            <!-- Back Button -->
+            <Grid ColumnDefinitions="Auto,*" WidthRequest="340" MaximumWidthRequest="380" HorizontalOptions="Center">
+                <Label FontFamily="MaterialSymbols" Text="arrow_back" FontSize="28" TextColor="{StaticResource Gray900}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackToEmailInputCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Xác thực" FontFamily="InterBold" FontSize="20" TextColor="{StaticResource Primary}" VerticalOptions="Center" Margin="15,0,0,0" />
+            </Grid>
+
+            <!-- OTP Form Card -->
+            <Border Stroke="Transparent" BackgroundColor="White" Padding="15" StrokeShape="RoundRectangle 16"
+                    HorizontalOptions="Fill" Margin="20,0">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.05" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="20" HorizontalOptions="Fill">
+                    
+                    <!-- Icon -->
+                    <Border Stroke="Transparent" BackgroundColor="{StaticResource Primary}" WidthRequest="60" HeightRequest="60" StrokeShape="RoundRectangle 30" HorizontalOptions="Center">
+                        <Label FontFamily="MaterialSymbols" Text="mark_email_read" FontSize="32" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+
+                    <Label Text="Xác thực mã OTP" FontFamily="InterBold" FontSize="22" TextColor="{StaticResource Gray900}" HorizontalOptions="Center" Margin="0,10,0,0" />
+                    
+                    <Label Text="Một mã xác thực gồm 6 chữ số đã được gửi đến email của bạn." FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" 
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="0,0,0,10" />
+
+                    <!-- 6 OTP Boxes -->
+                    <Grid ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="10" HorizontalOptions="Fill">
+                        <Border Grid.Column="0" Stroke="{StaticResource Primary}" StrokeThickness="2" BackgroundColor="White" StrokeShape="RoundRectangle 8" HeightRequest="48">
+                            <Entry x:Name="Entry1" Text="{Binding OtpChar1}" HorizontalTextAlignment="Center" Keyboard="Numeric" MaxLength="1" FontSize="20" FontFamily="InterMedium" TextColor="{StaticResource Gray900}" BackgroundColor="Transparent" TextChanged="OnTextChanged" />
+                        </Border>
+                        <Border Grid.Column="1" Stroke="{StaticResource BorderColor}" StrokeThickness="1" BackgroundColor="White" StrokeShape="RoundRectangle 8" HeightRequest="48">
+                            <Entry x:Name="Entry2" Text="{Binding OtpChar2}" HorizontalTextAlignment="Center" Keyboard="Numeric" MaxLength="1" FontSize="20" FontFamily="InterMedium" TextColor="{StaticResource Gray900}" BackgroundColor="Transparent" TextChanged="OnTextChanged" />
+                        </Border>
+                        <Border Grid.Column="2" Stroke="{StaticResource BorderColor}" StrokeThickness="1" BackgroundColor="White" StrokeShape="RoundRectangle 8" HeightRequest="48">
+                            <Entry x:Name="Entry3" Text="{Binding OtpChar3}" HorizontalTextAlignment="Center" Keyboard="Numeric" MaxLength="1" FontSize="20" FontFamily="InterMedium" TextColor="{StaticResource Gray900}" BackgroundColor="Transparent" TextChanged="OnTextChanged" />
+                        </Border>
+                        <Border Grid.Column="3" Stroke="{StaticResource BorderColor}" StrokeThickness="1" BackgroundColor="White" StrokeShape="RoundRectangle 8" HeightRequest="48">
+                            <Entry x:Name="Entry4" Text="{Binding OtpChar4}" HorizontalTextAlignment="Center" Keyboard="Numeric" MaxLength="1" FontSize="20" FontFamily="InterMedium" TextColor="{StaticResource Gray900}" BackgroundColor="Transparent" TextChanged="OnTextChanged" />
+                        </Border>
+                        <Border Grid.Column="4" Stroke="{StaticResource BorderColor}" StrokeThickness="1" BackgroundColor="White" StrokeShape="RoundRectangle 8" HeightRequest="48">
+                            <Entry x:Name="Entry5" Text="{Binding OtpChar5}" HorizontalTextAlignment="Center" Keyboard="Numeric" MaxLength="1" FontSize="20" FontFamily="InterMedium" TextColor="{StaticResource Gray900}" BackgroundColor="Transparent" TextChanged="OnTextChanged" />
+                        </Border>
+                        <Border Grid.Column="5" Stroke="{StaticResource BorderColor}" StrokeThickness="1" BackgroundColor="White" StrokeShape="RoundRectangle 8" HeightRequest="48">
+                            <Entry x:Name="Entry6" Text="{Binding OtpChar6}" HorizontalTextAlignment="Center" Keyboard="Numeric" MaxLength="1" FontSize="20" FontFamily="InterMedium" TextColor="{StaticResource Gray900}" BackgroundColor="Transparent" TextChanged="OnTextChanged" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Verify Button -->
+                    <Button Text="Xác nhận" Command="{Binding VerifyOtpCommand}" FontFamily="InterSemiBold" FontSize="16" Margin="0,20,0,0" WidthRequest="250" />
+
+                    <!-- Resend Link -->
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="5" Margin="0,10,0,0">
+                        <Label Text="Chưa nhận được mã?" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        
+                        <Label FontFamily="InterSemiBold" FontSize="14">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding CanResend}" Value="False">
+                                    <Setter Property="Text" Value="{Binding RemainingSeconds, StringFormat='Gửi lại sau ({0}s)'}" />
+                                    <Setter Property="TextColor" Value="{StaticResource Gray400}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding CanResend}" Value="True">
+                                    <Setter Property="Text" Value="Gửi lại mã" />
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ResendOtpCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+    <!-- Loading Overlay -->
+    <Grid BackgroundColor="#80000000" IsVisible="{Binding IsBusy}" InputTransparent="False" ZIndex="100">
+        <ActivityIndicator IsRunning="{Binding IsBusy}" Color="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="50" HeightRequest="50" />
+    </Grid>
+    </Grid>
+</ContentPage>

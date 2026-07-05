@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:models="clr-namespace:ReBook.Shared;assembly=ReBook.Shared"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.SearchPage"
+             x:DataType="viewmodels:SearchViewModel">
+
+    <Grid RowDefinitions="Auto, *">
+        <Grid.Resources>
+            <ResourceDictionary>
+                <converters:BookConditionConverter x:Key="ConditionConverter" />
+                <converters:CachedImageConverter x:Key="CachedImageConverter" />
+                <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+            </ResourceDictionary>
+        </Grid.Resources>
+
+        <!-- Header + Search Bar -->
+        <Border Grid.Row="0" Stroke="Transparent" BackgroundColor="White"
+                Padding="16,15" StrokeShape="RoundRectangle 0,0,20,20">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.05" />
+            </Border.Shadow>
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Tìm kiếm sách" FontFamily="InterBold" FontSize="20" TextColor="{StaticResource Gray900}" />
+                
+                <!-- Search Input -->
+                <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 12" Padding="12,0">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="search" FontSize="22" TextColor="{StaticResource Gray500}" VerticalOptions="Center" />
+                        <Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Tìm theo tên sách, tác giả..."
+                               ReturnType="Search" ReturnCommand="{Binding SearchCommand}"
+                               TextColor="Black" PlaceholderColor="{StaticResource Gray500}"
+                               FontFamily="InterRegular" Margin="8,0" />
+                        <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="close" FontSize="20" TextColor="{StaticResource Gray500}" VerticalOptions="Center" IsVisible="{Binding HasSearched}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ClearSearchCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Results / Empty State -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*" />
+            </Grid.RowDefinitions>
+            <!-- Loading -->
+            <ActivityIndicator IsRunning="{Binding IsSearching}" IsVisible="{Binding IsSearching}"
+                               HorizontalOptions="Center" VerticalOptions="Center" Color="{StaticResource Primary}" />
+
+            <!-- Initial State (before any search) -->
+            <VerticalStackLayout IsVisible="{Binding HasSearched, Converter={StaticResource InverseBoolConverter}}" 
+                                 VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                <Label FontFamily="MaterialSymbols" Text="search" FontSize="56" TextColor="{StaticResource Gray400}" HorizontalOptions="Center" />
+                <Label Text="Tìm kiếm sách yêu thích của bạn" FontFamily="InterMedium" FontSize="16" TextColor="{StaticResource Gray600}" HorizontalOptions="Center" />
+                <Label Text="Nhập tên sách hoặc tác giả để bắt đầu" FontFamily="InterRegular" FontSize="13" TextColor="{StaticResource Gray400}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- No Results (searched but empty) -->
+            <VerticalStackLayout IsVisible="{Binding HasSearched}" VerticalOptions="Center" HorizontalOptions="Center" Spacing="6" Padding="0,40">
+                <VerticalStackLayout IsVisible="{Binding HasResults, Converter={StaticResource InverseBoolConverter}}">
+                    <Label Text="Không tìm thấy sách" FontFamily="InterMedium" FontSize="16" TextColor="{StaticResource Gray600}" HorizontalOptions="Center" />
+                    <Label Text="Thử tìm với từ khóa khác" FontFamily="InterRegular" FontSize="13" TextColor="{StaticResource Gray400}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Search Results -->
+            <CollectionView ItemsSource="{Binding SearchResults}" IsVisible="{Binding HasResults}" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" VerticalItemSpacing="12" HorizontalItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.Margin>16,8,16,16</CollectionView.Margin>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Book">
+                        <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" BackgroundColor="White"
+                                StrokeShape="RoundRectangle 12" Padding="10">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SearchViewModel}}, Path=GoToBookDetailCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.04" />
+                            </Border.Shadow>
+                            <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="6">
+                                <Grid Grid.Row="0">
+                                    <Image Source="{Binding ImageUrl, Converter={StaticResource CachedImageConverter}}" Aspect="AspectFill" HeightRequest="110" BackgroundColor="{StaticResource Gray200}" />
+                                    <Border Stroke="Transparent" BackgroundColor="#B2DFDB" HorizontalOptions="End" VerticalOptions="Start" Margin="4" Padding="6,2" StrokeShape="RoundRectangle 8">
+                                        <Label Text="{Binding Condition, Converter={StaticResource ConditionConverter}}" FontSize="10" FontFamily="InterMedium" TextColor="{StaticResource PrimaryDark}" />
+                                    </Border>
+                                </Grid>
+                                <Label Grid.Row="1" Text="{Binding Title}" FontFamily="InterSemiBold" FontSize="13"
+                                       TextColor="{StaticResource Gray900}" MaxLines="2" LineBreakMode="TailTruncation" />
+                                <Label Grid.Row="2" Text="{Binding Author}" FontFamily="InterRegular" FontSize="12"
+                                       VerticalOptions="Start" TextColor="{StaticResource Gray600}" MaxLines="1" LineBreakMode="TailTruncation" />
+                                <Grid Grid.Row="3" ColumnDefinitions="*,Auto" VerticalOptions="End">
+                                    <Label Grid.Column="0" Text="{Binding SellingPrice, StringFormat='{0:N0} đ'}" FontFamily="InterBold" FontSize="14"
+                                           VerticalOptions="Center" TextColor="{StaticResource Primary}" />
+                                    <Border Grid.Column="1" Stroke="Transparent" BackgroundColor="Transparent" Padding="4">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SearchViewModel}}, Path=AddToCartCommand}"
+                                                                  CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label FontFamily="MaterialSymbols" Text="add_shopping_cart" FontSize="20" TextColor="{StaticResource PrimaryDark}" />
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentView>

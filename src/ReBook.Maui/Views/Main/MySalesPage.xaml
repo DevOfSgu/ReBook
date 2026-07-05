@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:shared="clr-namespace:ReBook.Shared;assembly=ReBook.Shared"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.MySalesPage"
+             x:DataType="vm:MySalesViewModel"
+             Title="Đơn bán"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converters:CachedImageConverter x:Key="CachedImageConverter" />
+            <converters:GreaterThanZeroConverter x:Key="GreaterThanZeroConverter" />
+            <converters:ZeroConverter x:Key="ZeroConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, Auto, *">
+        <!-- Header with Refresh button -->
+        <Border Grid.Row="0" Stroke="Transparent" BackgroundColor="White" Padding="16,12" StrokeShape="RoundRectangle 0,0,20,20">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.05" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="arrow_back" FontSize="24" TextColor="{StaticResource Gray900}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Đơn bán" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource PrimaryDark}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="refresh" FontSize="24" TextColor="{StaticResource PrimaryDark}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding LoadDataCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+        </Border>
+
+        <!-- Tabs: Đang xử lý / Đã giao / Đã hủy -->
+        <ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="0,12,0,4">
+            <HorizontalStackLayout Spacing="8" Padding="16,0">
+                <Border Stroke="Transparent" StrokeShape="RoundRectangle 20" Padding="16,8">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="0">
+                            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryDark}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="1">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="2">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SwitchTabCommand}" CommandParameter="0" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label FontFamily="MaterialSymbols" Text="pending_actions" FontSize="18" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding SelectedTabIndex}" Value="0">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                            <Label.TextColor>
+                                <OnPlatform x:TypeArguments="Color">
+                                    <On Platform="Default" Value="{StaticResource Gray600}" />
+                                </OnPlatform>
+                            </Label.TextColor>
+                        </Label>
+                        <Label Text="Đang xử lý" FontFamily="InterSemiBold" FontSize="14" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding SelectedTabIndex}" Value="0">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                            <Label.TextColor>
+                                <OnPlatform x:TypeArguments="Color">
+                                    <On Platform="Default" Value="{StaticResource Gray600}" />
+                                </OnPlatform>
+                            </Label.TextColor>
+                        </Label>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Stroke="Transparent" StrokeShape="RoundRectangle 20" Padding="16,8">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="1">
+                            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryDark}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="0">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="2">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SwitchTabCommand}" CommandParameter="1" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label FontFamily="MaterialSymbols" Text="check_circle" FontSize="18" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding SelectedTabIndex}" Value="1">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                            <Label.TextColor>
+                                <OnPlatform x:TypeArguments="Color">
+                                    <On Platform="Default" Value="{StaticResource Gray600}" />
+                                </OnPlatform>
+                            </Label.TextColor>
+                        </Label>
+                        <Label Text="Đã giao" FontFamily="InterSemiBold" FontSize="14" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding SelectedTabIndex}" Value="1">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                            <Label.TextColor>
+                                <OnPlatform x:TypeArguments="Color">
+                                    <On Platform="Default" Value="{StaticResource Gray600}" />
+                                </OnPlatform>
+                            </Label.TextColor>
+                        </Label>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Stroke="Transparent" StrokeShape="RoundRectangle 20" Padding="16,8">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="2">
+                            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryDark}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="0">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding SelectedTabIndex}" Value="1">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SwitchTabCommand}" CommandParameter="2" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label FontFamily="MaterialSymbols" Text="cancel" FontSize="18" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding SelectedTabIndex}" Value="2">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                            <Label.TextColor>
+                                <OnPlatform x:TypeArguments="Color">
+                                    <On Platform="Default" Value="{StaticResource Gray600}" />
+                                </OnPlatform>
+                            </Label.TextColor>
+                        </Label>
+                        <Label Text="Đã hủy" FontFamily="InterSemiBold" FontSize="14" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding SelectedTabIndex}" Value="2">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                            <Label.TextColor>
+                                <OnPlatform x:TypeArguments="Color">
+                                    <On Platform="Default" Value="{StaticResource Gray600}" />
+                                </OnPlatform>
+                            </Label.TextColor>
+                        </Label>
+                    </HorizontalStackLayout>
+                </Border>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"
+                           Color="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
+
+        <!-- Order List with Pull-to-Refresh -->
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding LoadDataCommand}"
+                     RefreshColor="{StaticResource Primary}" IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+        <CollectionView ItemsSource="{Binding OrderGroups}" SelectionMode="None"
+                        Margin="16,8,16,16">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8" Padding="0,60">
+                    <Label FontFamily="MaterialSymbols" Text="receipt_long" FontSize="48" TextColor="{StaticResource Gray300}" HorizontalOptions="Center" />
+                    <Label Text="Chưa có đơn hàng" FontFamily="InterMedium" FontSize="16" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:OrderGroup">
+                    <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" BackgroundColor="White"
+                            StrokeShape="RoundRectangle 14" Padding="16">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,1" Radius="4" Opacity="0.04" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="12">
+                            <!-- Order Header: ID + Status -->
+                            <Grid ColumnDefinitions="*, Auto">
+                                <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                                    <Label Text="{Binding Order.Id, StringFormat='#{0}'}" FontFamily="InterBold" FontSize="14" TextColor="{StaticResource Gray900}" VerticalOptions="Center" />
+                                    <Border Stroke="Transparent" StrokeShape="RoundRectangle 6" Padding="8,3" BackgroundColor="{StaticResource Gray100}">
+                                        <Label Text="{Binding Order.CreatedAt, StringFormat='{0:dd/MM HH:mm}'}" FontFamily="InterRegular" FontSize="11" TextColor="{StaticResource Gray500}" />
+                                    </Border>
+                                </HorizontalStackLayout>
+                                <Border Grid.Column="1" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="10,5">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding StatusColor}" Value="#FF9800">
+                                            <Setter Property="BackgroundColor" Value="#FFF3E0" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding StatusColor}" Value="#2196F3">
+                                            <Setter Property="BackgroundColor" Value="#E3F2FD" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding StatusColor}" Value="#4CAF50">
+                                            <Setter Property="BackgroundColor" Value="#E8F5E9" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding StatusColor}" Value="#2E7D32">
+                                            <Setter Property="BackgroundColor" Value="#E8F5E9" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding StatusColor}" Value="#F44336">
+                                            <Setter Property="BackgroundColor" Value="#FFEBEE" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding StatusColor}" Value="#999">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="{Binding StatusText}" FontFamily="InterMedium" FontSize="11" TextColor="{Binding StatusColor}" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Book Info -->
+                            <Grid ColumnDefinitions="60, *" ColumnSpacing="12" HeightRequest="80">
+                                <Border Grid.Column="0" Stroke="{StaticResource Gray200}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="#F9FAFB">
+                                    <Image Source="{Binding Order.Items[0].BookImageUrl, Converter={StaticResource CachedImageConverter}}" Aspect="AspectFill" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding Order.Items[0].BookTitle}" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" MaxLines="2" LineBreakMode="TailTruncation" />
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label FontFamily="MaterialSymbols" Text="person" FontSize="14" TextColor="{StaticResource Gray500}" VerticalOptions="Center" />
+                                        <Label Text="{Binding Order.BuyerName, StringFormat='Người mua: {0}'}" FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding Order.TotalAmount, StringFormat='{0:N0}đ'}" FontFamily="InterBold" FontSize="16" TextColor="{StaticResource Gray900}" VerticalOptions="Center" Margin="0,4,0,0" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <!-- Buyer Review (for completed orders) -->
+                            <VerticalStackLayout Spacing="8" IsVisible="{Binding HasReview}">
+                                <BoxView HeightRequest="1" Color="{StaticResource Gray200}" />
+                                <Label Text="Đánh giá từ người mua" FontFamily="InterSemiBold" FontSize="13" TextColor="{StaticResource Gray900}" />
+                                <HorizontalStackLayout Spacing="4">
+                                    <Label Text="{Binding Star1Icon}" FontSize="18" TextColor="#FFB300" />
+                                    <Label Text="{Binding Star2Icon}" FontSize="18" TextColor="#FFB300" />
+                                    <Label Text="{Binding Star3Icon}" FontSize="18" TextColor="#FFB300" />
+                                    <Label Text="{Binding Star4Icon}" FontSize="18" TextColor="#FFB300" />
+                                    <Label Text="{Binding Star5Icon}" FontSize="18" TextColor="#FFB300" />
+                                    <Label Text="{Binding ReviewDate}" FontFamily="InterRegular" FontSize="11" TextColor="{StaticResource Gray500}" VerticalOptions="Center" Margin="8,0,0,0" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding ReviewComment}" FontFamily="InterRegular" FontSize="13" TextColor="{StaticResource Gray600}" LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+
+                            <!-- Status Timeline (only for active orders) -->
+                            <VerticalStackLayout Spacing="0" IsVisible="{Binding IsActive}">
+                                <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,0,0,12" />
+                                
+                                <!-- Step 1: Đã đặt -->
+                                <Grid ColumnDefinitions="24, *" ColumnSpacing="12">
+                                    <Border Grid.Column="0" WidthRequest="24" HeightRequest="24" StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource PrimaryDark}" Stroke="Transparent" HorizontalOptions="Center">
+                                        <Label FontFamily="MaterialSymbols" Text="check" FontSize="14" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                        <Label Text="Đã đặt hàng" FontFamily="InterSemiBold" FontSize="13" TextColor="{StaticResource Gray900}" />
+                                        <Label Text="{Binding Order.CreatedAt, StringFormat='{0:HH:mm, dd/MM/yyyy}'}" FontFamily="InterRegular" FontSize="11" TextColor="{StaticResource Gray500}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <!-- Connector line (step 1→2: dynamic based on Step2Done) -->
+                                <Grid ColumnDefinitions="24, *" ColumnSpacing="12" HeightRequest="16">
+                                    <BoxView Grid.Column="0" WidthRequest="2" Color="{Binding Connector2Color}" HorizontalOptions="Center" VerticalOptions="Fill" />
+                                </Grid>
+
+                                <!-- Step 2: Xác nhận / Chuẩn bị -->
+                                <Grid ColumnDefinitions="24, *" ColumnSpacing="12">
+                                    <Border Grid.Column="0" WidthRequest="24" HeightRequest="24" StrokeShape="RoundRectangle 12" Stroke="Transparent" HorizontalOptions="Center"
+                                            BackgroundColor="{Binding Step2BgColor}">
+                                        <Label FontFamily="MaterialSymbols" Text="{Binding Step2IconText}" FontSize="14" TextColor="{Binding Step2IconColor}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                        <Label Text="Đang chuẩn bị" FontFamily="InterSemiBold" FontSize="13" TextColor="{Binding Step2LabelColor}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <!-- Connector line -->
+                                <Grid ColumnDefinitions="24, *" ColumnSpacing="12" HeightRequest="16">
+                                    <BoxView Grid.Column="0" WidthRequest="2" Color="{Binding Connector2Color}" HorizontalOptions="Center" VerticalOptions="Fill" />
+                                </Grid>
+
+                                <!-- Step 3: Đang giao -->
+                                <Grid ColumnDefinitions="24, *" ColumnSpacing="12">
+                                    <Border Grid.Column="0" WidthRequest="24" HeightRequest="24" StrokeShape="RoundRectangle 12" Stroke="Transparent" HorizontalOptions="Center"
+                                            BackgroundColor="{Binding Step3BgColor}">
+                                        <Label FontFamily="MaterialSymbols" Text="{Binding Step3IconText}" FontSize="13" TextColor="{Binding Step3IconColor}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                        <Label Text="Đang giao hàng" FontFamily="InterSemiBold" FontSize="13" TextColor="{Binding Step3LabelColor}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
+                                <!-- Connector line (step 3→4: dynamic based on Step4Done) -->
+                                <Grid ColumnDefinitions="24, *" ColumnSpacing="12" HeightRequest="16">
+                                    <BoxView Grid.Column="0" WidthRequest="2" Color="{Binding Connector4Color}" HorizontalOptions="Center" VerticalOptions="Fill" />
+                                </Grid>
+
+                                <!-- Step 4: Hoàn thành -->
+                                <Grid ColumnDefinitions="24, *" ColumnSpacing="12">
+                                    <Border Grid.Column="0" WidthRequest="24" HeightRequest="24" StrokeShape="RoundRectangle 12" Stroke="Transparent" HorizontalOptions="Center"
+                                            BackgroundColor="{Binding Step4BgColor}">
+                                        <Label FontFamily="MaterialSymbols" Text="{Binding Step4IconText}" FontSize="13" TextColor="{Binding Step4IconColor}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                        <Label Text="Hoàn tất" FontFamily="InterRegular" FontSize="13" TextColor="{Binding Step4LabelColor}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

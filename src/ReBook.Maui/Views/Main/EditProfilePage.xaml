@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReBook.Maui.ViewModels.Main"
+             x:Class="ReBook.Maui.Views.Main.EditProfilePage"
+             x:DataType="vm:EditProfileViewModel"
+             Title="Chỉnh sửa hồ sơ"
+             BackgroundColor="{StaticResource PageBackground}"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="20">
+
+            <!-- Header -->
+            <Border Stroke="Transparent" BackgroundColor="White" Padding="16,12" StrokeShape="RoundRectangle 0,0,20,20">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.05" />
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto, *, Auto">
+                    <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="arrow_back" FontSize="24" TextColor="{StaticResource Gray900}" VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <Label Grid.Column="1" Text="Chỉnh sửa hồ sơ" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource PrimaryDark}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Form Card -->
+            <Border Stroke="Transparent" BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.03" />
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="16">
+                    
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Email" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="{StaticResource InputBackground}" Padding="12,0">
+                            <Entry Text="{Binding Email}" IsReadOnly="True" TextColor="{StaticResource Gray400}" FontFamily="InterRegular" FontSize="14" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Họ và tên (*)" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="{StaticResource InputBackground}" Padding="12,0">
+                            <Entry Text="{Binding FullName}" Placeholder="Nhập họ và tên" TextColor="Black" FontFamily="InterRegular" FontSize="14" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Số điện thoại" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="{StaticResource InputBackground}" Padding="12,0">
+                            <Entry Text="{Binding Phone}" Keyboard="Telephone" Placeholder="Nhập số điện thoại" TextColor="Black" FontFamily="InterRegular" FontSize="14" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Địa chỉ nhận hàng" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="{StaticResource InputBackground}" Padding="12,0">
+                            <Entry Text="{Binding Address}" Placeholder="Nhập địa chỉ nhận hàng" TextColor="Black" FontFamily="InterRegular" FontSize="14" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Lưu thay đổi" 
+                    Command="{Binding SaveCommand}" 
+                    BackgroundColor="{StaticResource Primary}" 
+                    TextColor="White" 
+                    FontFamily="InterSemiBold" 
+                    FontSize="16"
+                    CornerRadius="8" 
+                    HeightRequest="50" 
+                    Margin="0,8,0,0" />
+            
+            <Button Text="Hủy" 
+                    Command="{Binding GoBackCommand}" 
+                    BackgroundColor="Transparent" 
+                    TextColor="{StaticResource Gray500}" 
+                    FontFamily="InterMedium" 
+                    FontSize="16"
+                    HeightRequest="50" />
+        </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading Overlay -->
+        <Grid BackgroundColor="#80000000" IsVisible="{Binding IsBusy}" InputTransparent="False" ZIndex="100">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" Color="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="50" HeightRequest="50" />
+        </Grid>
+    </Grid>
+</ContentPage>

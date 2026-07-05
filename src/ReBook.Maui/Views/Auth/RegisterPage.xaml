@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReBook.Maui.ViewModels.Auth"
+             x:Class="ReBook.Maui.Views.Auth.RegisterPage"
+             BackgroundColor="{StaticResource PageBackground}"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+             x:DataType="viewmodels:RegisterViewModel">
+
+    <Grid>
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="24,50,24,40" HorizontalOptions="Fill">
+
+            <!-- Back Button -->
+            <Grid ColumnDefinitions="Auto,*" WidthRequest="320" MaximumWidthRequest="380" HorizontalOptions="Center">
+                <Label FontFamily="MaterialSymbols" Text="arrow_back" FontSize="28" TextColor="{StaticResource Gray900}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Rebook" FontFamily="InterBold" FontSize="20" TextColor="{StaticResource Primary}" VerticalOptions="Center" Margin="15,0,0,0" />
+            </Grid>
+
+            <!-- Register Form Card -->
+            <Border Stroke="Transparent" BackgroundColor="White" Padding="25" StrokeShape="RoundRectangle 16"
+                    HorizontalOptions="Center" WidthRequest="320" MaximumWidthRequest="380">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.05" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="Đăng ký tài khoản" FontFamily="InterBold" FontSize="22" TextColor="{StaticResource Gray900}" HorizontalOptions="Center" Margin="0,0,0,10" />
+
+                    <!-- FullName Field -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Họ và tên" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                            <Entry Text="{Binding FullName}" Placeholder="Nhập họ và tên" ReturnType="Next" TextColor="{StaticResource Gray900}" PlaceholderColor="{StaticResource Gray500}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Email Field -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Địa chỉ Email" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                            <Entry Text="{Binding Email}" Placeholder="name@example.com" Keyboard="Email" ReturnType="Next" TextColor="{StaticResource Gray900}" PlaceholderColor="{StaticResource Gray500}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Password Field -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Mật khẩu" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry Text="{Binding Password}" Placeholder="Mật khẩu" IsPassword="{Binding IsPasswordHidden}" ReturnType="Next" TextColor="{StaticResource Gray900}" PlaceholderColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="1" FontFamily="MaterialSymbols" FontSize="24" TextColor="{StaticResource Gray500}" VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsPasswordHidden}" Value="True">
+                                            <Setter Property="Text" Value="visibility_off" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsPasswordHidden}" Value="False">
+                                            <Setter Property="Text" Value="visibility" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TogglePasswordVisibilityCommand}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Confirm Password Field -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Xác nhận mật khẩu" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry Text="{Binding ConfirmPassword}" Placeholder="Nhập lại mật khẩu" IsPassword="{Binding IsConfirmPasswordHidden}" ReturnType="Done" TextColor="{StaticResource Gray900}" PlaceholderColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="1" FontFamily="MaterialSymbols" FontSize="24" TextColor="{StaticResource Gray500}" VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsConfirmPasswordHidden}" Value="True">
+                                            <Setter Property="Text" Value="visibility_off" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsConfirmPasswordHidden}" Value="False">
+                                            <Setter Property="Text" Value="visibility" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding ToggleConfirmPasswordVisibilityCommand}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Register Button -->
+                    <Button Text="Đăng ký" Command="{Binding RegisterCommand}" FontFamily="InterSemiBold" FontSize="16" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Login Link -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="Đã có tài khoản?" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" />
+                <Label Text="Đăng nhập" FontFamily="InterBold" FontSize="14" TextColor="{StaticResource Primary}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+    <!-- Loading Overlay -->
+    <Grid BackgroundColor="#80000000" IsVisible="{Binding IsBusy}" InputTransparent="False" ZIndex="100">
+        <ActivityIndicator IsRunning="{Binding IsBusy}" Color="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="50" HeightRequest="50" />
+    </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:models="clr-namespace:ReBook.Shared;assembly=ReBook.Shared"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.HomePage"
+             x:DataType="viewmodels:HomeViewModel">
+
+    <Grid RowDefinitions="Auto,*">
+            <Grid.Resources>
+            <ResourceDictionary>
+                <converters:BookConditionConverter x:Key="ConditionConverter" />
+                <converters:CachedImageConverter x:Key="CachedImageConverter" />
+            </ResourceDictionary>
+        </Grid.Resources>
+
+        <!-- Header: Greeting -->
+        <Border Grid.Row="0" Stroke="Transparent" BackgroundColor="White"
+                Padding="20,15" StrokeShape="RoundRectangle 0,0,20,20">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.05" />
+            </Border.Shadow>
+            <HorizontalStackLayout VerticalOptions="Center">
+                <Label Text="Xin chào, " FontFamily="InterRegular" FontSize="18" TextColor="{StaticResource Gray900}" />
+                <Label Text="{Binding UserName}" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource Primary}" />
+                <Label Text="!" FontFamily="InterRegular" FontSize="18" TextColor="{StaticResource Gray900}" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" Padding="16,0,16,16">
+
+            <!-- Category Filter -->
+            <CollectionView Grid.Row="0"
+                            ItemsSource="{Binding Categories}"
+                            SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                            SelectionMode="Single"
+                            HeightRequest="40"
+                            Margin="0,16,0,8"
+                            HorizontalScrollBarVisibility="Never">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Category">
+                        <Border Stroke="Transparent"
+                                StrokeShape="RoundRectangle 20"
+                                Padding="16,8"
+                                VerticalOptions="Center">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="#B2DFDB" />
+                                            <Setter TargetName="CategoryLabel" Property="Label.TextColor" Value="{StaticResource PrimaryDark}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryDark}" />
+                                                <Setter TargetName="CategoryLabel" Property="Label.TextColor" Value="White" />
+                                                <Setter TargetName="CategoryLabel" Property="Label.FontFamily" Value="InterBold" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Label x:Name="CategoryLabel"
+                                       Text="{Binding Name}"
+                                       FontFamily="InterMedium"
+                                       FontSize="14" />
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Loading Indicator -->
+                <ActivityIndicator Grid.Row="1"
+                                   IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Color="{StaticResource Primary}" />
+
+                <!-- Empty State -->
+                <VerticalStackLayout Grid.Row="1"
+                                     IsVisible="{Binding IsEmpty}"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     Spacing="12">
+                    <Label FontFamily="MaterialSymbols" Text="inventory_2"
+                           FontSize="56" TextColor="{StaticResource Gray400}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Chưa có sách nào"
+                           FontFamily="InterMedium" FontSize="18"
+                           TextColor="{StaticResource Gray600}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Hãy là người đầu tiên đăng bán sách!"
+                           FontFamily="InterRegular" FontSize="14"
+                           TextColor="{StaticResource Gray400}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Book Grid -->
+                <RefreshView Grid.Row="1"
+                             IsRefreshing="{Binding IsRefreshing}"
+                             Command="{Binding LoadDataCommand}"
+                             IsVisible="{Binding IsNotEmpty}">
+                    <CollectionView ItemsSource="{Binding Books}"
+                                    SelectionMode="None"
+                                    x:Name="BooksCollectionView">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" Span="2"
+                                             VerticalItemSpacing="12"
+                                             HorizontalItemSpacing="12" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Book">
+                                <Border Stroke="{StaticResource BorderColor}"
+                                        StrokeThickness="1"
+                                        BackgroundColor="White"
+                                        StrokeShape="RoundRectangle 12"
+                                        Padding="10">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:HomeViewModel}}, Path=GoToBookDetailCommand}"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Border.Shadow>
+                                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.04" />
+                                    </Border.Shadow>
+                                    <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="6">
+                                        <Grid Grid.Row="0">
+                                            <Image Source="{Binding ImageUrl, Converter={StaticResource CachedImageConverter}}"
+                                                   Aspect="AspectFill"
+                                                   HeightRequest="110"
+                                                   BackgroundColor="{StaticResource Gray200}" />
+                                            <!-- Condition tag -->
+                                            <Border Stroke="Transparent" BackgroundColor="#B2DFDB" HorizontalOptions="End" VerticalOptions="Start" Margin="4" Padding="6,2" StrokeShape="RoundRectangle 8">
+                                                <Label Text="{Binding Condition, Converter={StaticResource ConditionConverter}}" FontSize="10" FontFamily="InterMedium" TextColor="{StaticResource PrimaryDark}" />
+                                            </Border>
+                                        </Grid>
+
+                                        <Label Grid.Row="1" Text="{Binding Title}"
+                                               FontFamily="InterSemiBold"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray900}"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Grid.Row="2" Text="{Binding Author}"
+                                               FontFamily="InterRegular"
+                                               FontSize="12"
+                                               VerticalOptions="Start"
+                                               TextColor="{StaticResource Gray600}"
+                                               MaxLines="1"
+                                               LineBreakMode="TailTruncation" />
+                                               
+                                        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" VerticalOptions="End">
+                                            <Label Grid.Column="0" Text="{Binding SellingPrice, StringFormat='{0:N0} đ'}"
+                                                   FontFamily="InterBold"
+                                                   FontSize="14"
+                                                   VerticalOptions="Center"
+                                                   TextColor="{StaticResource Primary}" />
+                                            <Border Grid.Column="1"
+                                                    Stroke="Transparent"
+                                                    BackgroundColor="Transparent"
+                                                    Padding="4">
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:HomeViewModel}}, Path=AddToCartCommand}"
+                                                                          CommandParameter="{Binding .}" />
+                                                </Border.GestureRecognizers>
+                                                <Label FontFamily="MaterialSymbols"
+                                                       Text="add_shopping_cart"
+                                                       FontSize="20"
+                                                       TextColor="{StaticResource PrimaryDark}" />
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </Grid>
+    </Grid>
+</ContentView>

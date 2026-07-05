@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/ReBook.Shared/ReBook.Shared.csproj" />
+  <Project Path="src/ReBook.Api/ReBook.Api.csproj" />
+  <Project Path="src/ReBook.Admin/ReBook.Admin.csproj" />
+  <Project Path="src/ReBook.Maui/ReBook.Maui.csproj" />
+</Solution>

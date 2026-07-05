@@ -1,0 +1,348 @@
+@page "/admin"
+@rendermode InteractiveServer
+@using ReBook.Admin.Services
+@using ReBook.Shared
+@inject ApiService ApiService
+
+<PageTitle>Tổng quan Dashboard - REBOOK Admin</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">Bảng điều khiển Chợ sách</h3>
+        <p class="text-muted mb-0">Các chỉ số hoạt động của nền tảng trong hôm nay.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-rb-outline"><span class="material-symbols-outlined fs-5">calendar_today</span> 30 ngày qua</button>
+    </div>
+</div>
+
+@if (Stats == null)
+{
+    <div class="d-flex justify-content-center p-5">
+        <div class="spinner-border text-success" role="status"></div>
+    </div>
+}
+else if (Stats.TotalUsers == 0 && Stats.TotalBooks == 0 && Stats.TotalOrders == 0)
+{
+    <div class="alert alert-info border-0 shadow-sm d-flex align-items-center mb-4">
+        <span class="material-symbols-outlined me-2 text-info">info</span>
+        <div>
+            <strong>Chưa có dữ liệu thống kê!</strong> 
+            Hệ thống chưa có người dùng, sách hay đơn hàng nào. Hãy bắt đầu bằng cách thêm sách hoặc mời người dùng tham gia.
+        </div>
+    </div>
+}
+else
+{
+    <div class="row mb-4">
+        <!-- Users -->
+        <div class="col-md-3">
+            <div class="rb-card h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="text-muted fw-semibold text-uppercase" style="font-size: 0.85rem;">Tổng số người dùng</span>
+                    <div class="bg-success bg-opacity-10 text-success p-2 rounded">
+                        <span class="material-symbols-outlined">group</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-end gap-2">
+                    <h2 class="fw-bold mb-0">@Stats.TotalUsers.ToString("N0")</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books -->
+        <div class="col-md-3">
+            <div class="rb-card h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="text-muted fw-semibold text-uppercase" style="font-size: 0.85rem;">Tổng sách đăng bán</span>
+                    <div class="bg-danger bg-opacity-10 text-danger p-2 rounded">
+                        <span class="material-symbols-outlined">auto_stories</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-end gap-2">
+                    <h2 class="fw-bold mb-0">@Stats.TotalBooks.ToString("N0")</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="col-md-3">
+            <div class="rb-card h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="text-muted fw-semibold text-uppercase" style="font-size: 0.85rem;">Tổng đơn hàng</span>
+                    <div class="bg-secondary bg-opacity-10 text-secondary p-2 rounded">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-end gap-2">
+                    <h2 class="fw-bold mb-0">@Stats.TotalOrders.ToString("N0")</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commission Revenue -->
+        <div class="col-md-3">
+            <div class="rb-card h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <span class="text-muted fw-semibold text-uppercase" style="font-size: 0.85rem;">Doanh thu hoa hồng (10%)</span>
+                    <div class="bg-primary bg-opacity-10 text-primary p-2 rounded">
+                        <span class="material-symbols-outlined">payments</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-end gap-2">
+                    <h2 class="fw-bold mb-0">@Stats.TotalRevenue.ToString("N0")đ</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <!-- Order Trend Chart -->
+        <div class="col-md-6">
+            <div class="rb-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">Xu hướng đơn hàng</h5>
+                        <p class="text-muted small mb-0">Hiệu suất 30 ngày qua</p>
+                    </div>
+                    <span class="material-symbols-outlined text-muted" style="cursor: pointer;">more_vert</span>
+                </div>
+                
+                <div style="height: 250px; width: 100%;">
+                    @if (Stats.OrderTrend == null || !Stats.OrderTrend.Any())
+                    {
+                        <div class="h-100 d-flex align-items-center justify-content-center text-muted">
+                            Chưa có dữ liệu xu hướng đơn hàng.
+                        </div>
+                    }
+                    else
+                    {
+                        var trend = Stats.OrderTrend;
+                        var maxCount = trend.Max(t => t.OrderCount);
+                        if (maxCount < 5) maxCount = 5; // Minimum scale
+
+                        var width = 800;
+                        var height = 180;
+                        var paddingLeft = 40;
+                        var paddingRight = 20;
+                        var paddingTop = 20;
+                        var paddingBottom = 20;
+
+                        var plotWidth = width - paddingLeft - paddingRight;
+                        var plotHeight = height - paddingTop - paddingBottom;
+
+                        // Generate points
+                        var points = new List<string>();
+                        var fillPoints = new List<string>();
+                        
+                        // Add starting point for fill
+                        fillPoints.Add($"{paddingLeft},{height - paddingBottom}");
+
+                        for (int i = 0; i < trend.Count; i++)
+                        {
+                            var x = paddingLeft + (i * (double)plotWidth / (trend.Count - 1));
+                            var y = height - paddingBottom - (trend[i].OrderCount * (double)plotHeight / maxCount);
+                            points.Add($"{x.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)},{y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}");
+                            fillPoints.Add($"{x.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)},{y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}");
+                        }
+                        
+                        // Add ending points for fill
+                        fillPoints.Add($"{width - paddingRight},{height - paddingBottom}");
+                        
+                        var pointsStr = string.Join(" ", points);
+                        var fillPointsStr = string.Join(" ", fillPoints);
+
+                        <svg viewBox="0 0 800 200" width="100%" height="100%" class="pe-none">
+                            <defs>
+                                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#245143" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#245143" stop-opacity="0.0" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Grid lines (Horizontal) -->
+                            @for (int i = 0; i <= 4; i++)
+                            {
+                                var yVal = paddingTop + (i * plotHeight / 4.0);
+                                var labelVal = maxCount - (i * maxCount / 4);
+                                <line x1="@paddingLeft" y1="@yVal" x2="@(width - paddingRight)" y2="@yVal" stroke="#F3F4F6" stroke-width="1" />
+                                @((MarkupString)$"<text x=\"{(paddingLeft - 10)}\" y=\"{(yVal + 4)}\" font-size=\"10\" fill=\"#9CA3AF\" text-anchor=\"end\" font-family=\"InterRegular\">{labelVal}</text>")
+                            }
+
+                            <!-- X Axis Labels (6 points across the 30 days) -->
+                            @for (int i = 0; i < trend.Count; i += 5)
+                            {
+                                var x = paddingLeft + (i * (double)plotWidth / (trend.Count - 1));
+                                @((MarkupString)$"<text x=\"{x.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}\" y=\"{(height - 2)}\" font-size=\"10\" fill=\"#9CA3AF\" text-anchor=\"middle\" font-family=\"InterRegular\">{trend[i].Date}</text>")
+                            }
+
+                            <!-- Area Fill -->
+                            <polygon points="@fillPointsStr" fill="url(#chartGradient)" />
+
+                            <!-- Line -->
+                            <polyline points="@pointsStr" fill="none" stroke="#245143" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue Trend Chart -->
+        <div class="col-md-6">
+            <div class="rb-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">Xu hướng doanh thu</h5>
+                        <p class="text-muted small mb-0">Hoa hồng 10% trong 30 ngày qua</p>
+                    </div>
+                    <span class="material-symbols-outlined text-muted" style="cursor: pointer;">more_vert</span>
+                </div>
+                
+                <div style="height: 250px; width: 100%;">
+                    @if (Stats.OrderTrend == null || !Stats.OrderTrend.Any())
+                    {
+                        <div class="h-100 d-flex align-items-center justify-content-center text-muted">
+                            Chưa có dữ liệu xu hướng doanh thu.
+                        </div>
+                    }
+                    else
+                    {
+                        var trend = Stats.OrderTrend;
+                        var maxRevenue = trend.Max(t => (double)t.Revenue);
+                        if (maxRevenue < 50000) maxRevenue = 50000; // Minimum scale
+
+                        var width = 800;
+                        var height = 180;
+                        var paddingLeft = 55;
+                        var paddingRight = 20;
+                        var paddingTop = 20;
+                        var paddingBottom = 20;
+
+                        var plotWidth = width - paddingLeft - paddingRight;
+                        var plotHeight = height - paddingTop - paddingBottom;
+
+                        // Generate points
+                        var revPoints = new List<string>();
+                        var revFillPoints = new List<string>();
+                        
+                        // Add starting point for fill
+                        revFillPoints.Add($"{paddingLeft},{height - paddingBottom}");
+
+                        for (int i = 0; i < trend.Count; i++)
+                        {
+                            var x = paddingLeft + (i * (double)plotWidth / (trend.Count - 1));
+                            var y = height - paddingBottom - ((double)trend[i].Revenue * (double)plotHeight / maxRevenue);
+                            revPoints.Add($"{x.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)},{y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}");
+                            revFillPoints.Add($"{x.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)},{y.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}");
+                        }
+                        
+                        // Add ending points for fill
+                        revFillPoints.Add($"{width - paddingRight},{height - paddingBottom}");
+                        
+                        var revPointsStr = string.Join(" ", revPoints);
+                        var revFillPointsStr = string.Join(" ", revFillPoints);
+
+                        <svg viewBox="0 0 800 200" width="100%" height="100%" class="pe-none">
+                            <defs>
+                                <linearGradient id="chartGradientRev" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0b4c8c" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#0b4c8c" stop-opacity="0.0" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Grid lines (Horizontal) -->
+                            @for (int i = 0; i <= 4; i++)
+                            {
+                                var yVal = paddingTop + (i * plotHeight / 4.0);
+                                var labelVal = maxRevenue - (i * maxRevenue / 4);
+                                var displayLabel = labelVal >= 1000000 
+                                    ? $"{(labelVal / 1000000.0):F1}M" 
+                                    : labelVal >= 1000 
+                                        ? $"{(labelVal / 1000.0):F0}k" 
+                                        : $"{labelVal:N0}";
+                                <line x1="@paddingLeft" y1="@yVal" x2="@(width - paddingRight)" y2="@yVal" stroke="#F3F4F6" stroke-width="1" />
+                                @((MarkupString)$"<text x=\"{(paddingLeft - 10)}\" y=\"{(yVal + 4)}\" font-size=\"10\" fill=\"#9CA3AF\" text-anchor=\"end\" font-family=\"InterRegular\">{displayLabel}</text>")
+                            }
+
+                            <!-- X Axis Labels -->
+                            @for (int i = 0; i < trend.Count; i += 5)
+                            {
+                                var x = paddingLeft + (i * (double)plotWidth / (trend.Count - 1));
+                                @((MarkupString)$"<text x=\"{x.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}\" y=\"{(height - 2)}\" font-size=\"10\" fill=\"#9CA3AF\" text-anchor=\"middle\" font-family=\"InterRegular\">{trend[i].Date}</text>")
+                            }
+
+                            <!-- Area Fill -->
+                            <polygon points="@revFillPointsStr" fill="url(#chartGradientRev)" />
+
+                            <!-- Line -->
+                            <polyline points="@revPointsStr" fill="none" stroke="#0b4c8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Activities -->
+        <div class="col-md-12">
+            <div class="rb-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Hoạt động gần đây</h5>
+                </div>
+                
+                <div class="list-group list-group-flush border-top">
+                    @if (Stats.RecentActivities == null || !Stats.RecentActivities.Any())
+                    {
+                        <div class="py-4 text-center text-muted">
+                            <span class="material-symbols-outlined fs-2 mb-2">history</span>
+                            <p class="mb-0">Chưa có hoạt động gần đây nào.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var activity in Stats.RecentActivities)
+                        {
+                            <div class="list-group-item px-0 py-3 d-flex gap-3 border-bottom-0">
+                                @if (activity.Type == "Book")
+                                {
+                                    <div class="bg-success bg-opacity-10 text-success p-2 rounded-circle" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <span class="material-symbols-outlined fs-5">library_add</span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="bg-warning bg-opacity-10 text-warning p-2 rounded-circle" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <span class="material-symbols-outlined fs-5">shopping_bag</span>
+                                    </div>
+                                }
+                                <div>
+                                    <p class="mb-1">@activity.Title</p>
+                                    <small class="text-muted">@GetTimeAgo(activity.CreatedAt) • @activity.Description</small>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private DashboardStatsDto? Stats;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Stats = await ApiService.GetStats();
+    }
+
+    private string GetTimeAgo(DateTime dt)
+    {
+        var span = DateTime.UtcNow - dt;
+        if (span.TotalMinutes < 1) return "Vừa xong";
+        if (span.TotalMinutes < 60) return $"{(int)span.TotalMinutes} phút trước";
+        if (span.TotalHours < 24) return $"{(int)span.TotalHours} giờ trước";
+        return dt.ToString("dd/MM/yyyy HH:mm");
+    }
+}

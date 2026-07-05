@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:models="clr-namespace:ReBook.Shared;assembly=ReBook.Shared"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.ProfilePage"
+             x:DataType="viewmodels:ProfileViewModel">
+
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <Grid>
+        <!-- Main Content -->
+        <ScrollView>
+            <VerticalStackLayout Padding="16,20" Spacing="20">
+                <!-- Avatar and Name -->
+                <Border Stroke="Transparent" BackgroundColor="White" Padding="20" StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.05" />
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                        <Border Grid.Column="0" WidthRequest="70" HeightRequest="70" StrokeShape="RoundRectangle 35" Padding="0" Stroke="Transparent" BackgroundColor="{StaticResource Secondary}">
+                            <Image Source="{Binding CurrentUser.AvatarUrl}" Aspect="AspectFill" IsVisible="{Binding HasAvatar}" />
+                            <Label FontFamily="MaterialSymbols" Text="person" FontSize="32" TextColor="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                            <Label Text="{Binding CurrentUser.FullName}" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource Gray900}" />
+                            <Label Text="{Binding CurrentUser.Email}" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Stats -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                    <Border Grid.Column="0" Stroke="Transparent" BackgroundColor="White" Padding="12" StrokeShape="RoundRectangle 12">
+                        <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="{Binding SellingCount}" FontFamily="InterBold" FontSize="20" TextColor="{StaticResource Primary}" HorizontalOptions="Center" />
+                            <Label Text="Đang bán" FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray600}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Stroke="Transparent" BackgroundColor="White" Padding="12" StrokeShape="RoundRectangle 12">
+                        <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="{Binding BoughtCount}" FontFamily="InterBold" FontSize="20" TextColor="{StaticResource Primary}" HorizontalOptions="Center" />
+                            <Label Text="Đã mua" FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray600}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" Stroke="Transparent" BackgroundColor="White" Padding="12" StrokeShape="RoundRectangle 12">
+                        <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="2">
+                                <Label Text="{Binding DisplayRating}" FontFamily="InterBold" FontSize="20" TextColor="{StaticResource Primary}" />
+                                <Label Text="★" FontSize="16" TextColor="#FFB300" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <Label Text="Đánh giá" FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray600}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Revenue Section -->
+                <Border Stroke="Transparent" BackgroundColor="White" Padding="18" StrokeShape="RoundRectangle 16">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.05" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="16">
+                        <!-- Header -->
+                        <HorizontalStackLayout Spacing="8">
+                            <Label FontFamily="MaterialSymbols" Text="trending_up" FontSize="22" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                            <Label Text="Doanh thu bán hàng" FontFamily="InterBold" FontSize="16" TextColor="{StaticResource Gray900}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <!-- Revenue numbers -->
+                        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6" IsVisible="{Binding HasSalesData}">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{Binding TotalRevenue, StringFormat='{0:N0}đ'}" FontFamily="InterBold" FontSize="15" TextColor="{StaticResource Primary}" HorizontalOptions="Center" />
+                                <Label Text="Thực nhận (90%)" FontFamily="InterRegular" FontSize="10" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{Binding PlatformFee, StringFormat='{0:N0}đ'}" FontFamily="InterBold" FontSize="15" TextColor="#F44336" HorizontalOptions="Center" />
+                                <Label Text="Chi phí (10%)" FontFamily="InterRegular" FontSize="10" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{Binding CompletedSales}" FontFamily="InterBold" FontSize="15" TextColor="{StaticResource Primary}" HorizontalOptions="Center" />
+                                <Label Text="Hoàn thành" FontFamily="InterRegular" FontSize="10" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="3" Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{Binding CancelledSales}" FontFamily="InterBold" FontSize="15" TextColor="#9E9E9E" HorizontalOptions="Center" />
+                                <Label Text="Đã hủy" FontFamily="InterRegular" FontSize="10" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Recent Sales List -->
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,4" IsVisible="{Binding HasSalesData}" />
+                        <Label Text="Đơn bán gần đây" FontFamily="InterSemiBold" FontSize="13" TextColor="{StaticResource Gray700}" IsVisible="{Binding HasSalesData}" />
+
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding RecentSales}" Spacing="10" IsVisible="{Binding HasSalesData}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:SalesOrderItem">
+                                    <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                                        <Border Grid.Column="0" WidthRequest="40" HeightRequest="40" StrokeShape="RoundRectangle 8" 
+                                                BackgroundColor="{StaticResource Gray100}" Stroke="Transparent" VerticalOptions="Center">
+                                            <Label FontFamily="MaterialSymbols" Text="receipt" FontSize="20" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding BookTitle}" FontFamily="InterMedium" FontSize="13" TextColor="{StaticResource Gray900}" MaxLines="1" LineBreakMode="TailTruncation" />
+                                            <HorizontalStackLayout Spacing="8">
+                                                <Label Text="{Binding CreatedAt, StringFormat='{0:dd/MM}'}" FontFamily="InterRegular" FontSize="11" TextColor="{StaticResource Gray500}" />
+                                                <Label Text="{Binding StatusText}" FontFamily="InterRegular" FontSize="11" TextColor="{StaticResource Primary}" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" HorizontalOptions="End">
+                                            <Label Text="{Binding TotalAmount, StringFormat='{0:N0}đ'}" FontFamily="InterBold" FontSize="14" TextColor="{StaticResource Gray900}" HorizontalOptions="End" />
+                                            <Label Text="" FontFamily="InterRegular" FontSize="10" TextColor="{StaticResource Gray500}" HorizontalOptions="End">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsPaid}" Value="True">
+                                                        <Setter Property="Text" Value="Đã thanh toán" />
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsPaid}" Value="False">
+                                                        <Setter Property="Text" Value="Chưa TT" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <!-- No sales data -->
+                        <Label Text="Chưa có đơn bán nào" FontFamily="InterRegular" FontSize="13" TextColor="{StaticResource Gray500}" 
+                               HorizontalOptions="Center" IsVisible="{Binding HasSalesData, Converter={StaticResource InverseBoolConverter}}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Menu -->
+                <Border Stroke="Transparent" BackgroundColor="White" Padding="0" StrokeShape="RoundRectangle 16">
+                    <VerticalStackLayout>
+                        <!-- Chỉnh sửa hồ sơ -->
+                        <Grid Padding="16" ColumnDefinitions="Auto,*,Auto" BackgroundColor="Transparent">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoToEditProfileCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="edit_document" FontSize="24" TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Chỉnh sửa hồ sơ" FontFamily="InterMedium" FontSize="16" TextColor="{StaticResource Gray900}" VerticalOptions="Center" Margin="12,0,0,0" />
+                            <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="chevron_right" FontSize="24" TextColor="{StaticResource Gray400}" VerticalOptions="Center" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="16,0" />
+
+                        <!-- Đơn mua -->
+                        <Grid Padding="16" ColumnDefinitions="Auto,*,Auto" BackgroundColor="Transparent">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoToMyOrdersCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="shopping_bag" FontSize="24" TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Đơn mua" FontFamily="InterMedium" FontSize="16" TextColor="{StaticResource Gray900}" VerticalOptions="Center" Margin="12,0,0,0" />
+                            <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="chevron_right" FontSize="24" TextColor="{StaticResource Gray400}" VerticalOptions="Center" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="16,0" />
+
+                        <!-- Đơn bán -->
+                        <Grid Padding="16" ColumnDefinitions="Auto,*,Auto" BackgroundColor="Transparent">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoToMySalesCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="storefront" FontSize="24" TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Đơn bán" FontFamily="InterMedium" FontSize="16" TextColor="{StaticResource Gray900}" VerticalOptions="Center" Margin="12,0,0,0" />
+                            <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="chevron_right" FontSize="24" TextColor="{StaticResource Gray400}" VerticalOptions="Center" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="16,0" />
+
+                        <!-- Đăng xuất -->
+                        <Grid Padding="16" ColumnDefinitions="Auto,*,Auto" BackgroundColor="Transparent">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding LogoutCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="logout" FontSize="24" TextColor="#F44336" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Đăng xuất" FontFamily="InterMedium" FontSize="16" TextColor="#F44336" VerticalOptions="Center" Margin="12,0,0,0" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading Overlay -->
+        <Grid BackgroundColor="#80000000" IsVisible="{Binding IsLoading}" InputTransparent="False" ZIndex="100">
+            <ActivityIndicator IsRunning="{Binding IsLoading}" Color="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="50" HeightRequest="50" />
+        </Grid>
+    </Grid>
+</ContentView>

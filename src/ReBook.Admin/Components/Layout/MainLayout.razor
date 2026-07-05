@@ -1,0 +1,63 @@
+@inherits LayoutComponentBase
+@using ReBook.Admin.Services
+@inject ApiService ApiService
+@inject NavigationManager NavigationManager
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4 d-flex justify-content-between align-items-center">
+            <!-- Header Actions -->
+            <div class="header-actions d-flex align-items-center gap-3">
+                <button class="btn btn-link text-dark position-relative p-0 border-0 text-decoration-none">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+                        <span class="visually-hidden">New alerts</span>
+                    </span>
+                </button>
+                
+                <div class="d-flex align-items-center gap-2 border-start ps-3">
+                    <img src="@GetAvatarUrl()" alt="Admin" class="rounded-circle" width="32" height="32" style="object-fit: cover;" />
+                    <div class="d-flex flex-column lh-1">
+                        <span class="fw-bold" style="font-size: 0.9rem;">@(ApiService.CurrentUser?.FullName ?? "Admin")</span>
+                        <span class="text-muted" style="font-size: 0.75rem;">Quản trị viên</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="content px-4 py-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        if (ApiService.CurrentUser == null)
+        {
+            NavigationManager.NavigateTo("/login");
+        }
+    }
+
+    private string GetAvatarUrl()
+    {
+        var user = ApiService.CurrentUser;
+        if (user == null || string.IsNullOrEmpty(user.AvatarUrl))
+        {
+            var name = user?.FullName ?? "Admin";
+            return $"https://ui-avatars.com/api/?name={Uri.EscapeDataString(name)}&background=random&size=128";
+        }
+        return user.AvatarUrl.StartsWith("http") ? user.AvatarUrl : $"http://localhost:5043{user.AvatarUrl}";
+    }
+}

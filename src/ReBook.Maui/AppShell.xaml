@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ReBook.Maui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ReBook.Maui"
+    xmlns:views="clr-namespace:ReBook.Maui.Views.Auth"
+    xmlns:mainviews="clr-namespace:ReBook.Maui.Views"
+    xmlns:main="clr-namespace:ReBook.Maui.Views.Main"
+    Title="Rebook">
+
+    <!-- Only one root: Main tab -->
+    <TabBar Route="main">
+        <ShellContent
+            x:Name="MainShellContent"
+            Title="Main"
+            Route="MainContainerPage" />
+    </TabBar>
+
+</Shell>

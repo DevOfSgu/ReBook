@@ -1,0 +1,12 @@
+<api type="debug" assembly-name="ReBook.Maui" mvid="8b12059bf62d498094d1dd37aaf99dd9">
+  <java-to-managed>
+    <entry java-name="crc6402b5b9d85db25320/MainActivity" managed-name="ReBook.Maui.MainActivity, ReBook.Maui" managed-type-token-id="33554455" />
+    <entry java-name="crc6402b5b9d85db25320/WebAuthenticationCallbackActivity" managed-name="ReBook.Maui.WebAuthenticationCallbackActivity, ReBook.Maui" managed-type-token-id="33554456" />
+    <entry java-name="crc6402b5b9d85db25320/MainApplication" managed-name="ReBook.Maui.MainApplication, ReBook.Maui" managed-type-token-id="33554457" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc6402b5b9d85db25320/MainActivity" managed-name="ReBook.Maui.MainActivity, ReBook.Maui" managed-type-token-id="33554455" />
+    <entry java-name="crc6402b5b9d85db25320/WebAuthenticationCallbackActivity" managed-name="ReBook.Maui.WebAuthenticationCallbackActivity, ReBook.Maui" managed-type-token-id="33554456" />
+    <entry java-name="crc6402b5b9d85db25320/MainApplication" managed-name="ReBook.Maui.MainApplication, ReBook.Maui" managed-type-token-id="33554457" />
+  </managed-to-java>
+</api>

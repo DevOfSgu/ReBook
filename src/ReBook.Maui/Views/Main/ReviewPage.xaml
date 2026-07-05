@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.ReviewPage"
+             x:DataType="vm:ReviewViewModel"
+             Title="Đánh giá"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *, Auto" BackgroundColor="{StaticResource PageBackground}">
+        <!-- Header -->
+        <Border Grid.Row="0" Stroke="Transparent" BackgroundColor="White" Padding="16,12" StrokeShape="RoundRectangle 0,0,20,20">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.05" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="arrow_back" FontSize="24" TextColor="{StaticResource Gray900}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Đánh giá" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource PrimaryDark}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <ScrollView Grid.Row="1" Padding="16">
+            <VerticalStackLayout Spacing="20" VerticalOptions="Start">
+                <!-- Success State -->
+                <Border IsVisible="{Binding IsSubmitted}" Stroke="Transparent" BackgroundColor="White" Padding="32" StrokeShape="RoundRectangle 16" Margin="0,40,0,0">
+                    <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+                        <Border Stroke="Transparent" BackgroundColor="{StaticResource Primary}" WidthRequest="72" HeightRequest="72" StrokeShape="RoundRectangle 36" HorizontalOptions="Center">
+                            <Label FontFamily="MaterialSymbols" Text="thumb_up" FontSize="36" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="Cảm ơn bạn đã đánh giá!" FontFamily="InterBold" FontSize="20" TextColor="{StaticResource PrimaryDark}" HorizontalOptions="Center" />
+                        <Label Text="Đánh giá của bạn giúp cộng đồng ReBook tốt hơn." FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray500}" HorizontalTextAlignment="Center" />
+                        <Button Text="Về trang chủ" Command="{Binding GoToOrdersCommand}"
+                                BackgroundColor="{StaticResource Primary}" TextColor="White"
+                                FontFamily="InterSemiBold" CornerRadius="8" HeightRequest="48" Margin="0,8,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Review Form (hidden when submitted) -->
+                <VerticalStackLayout Spacing="20" IsVisible="{Binding IsSubmitted, Converter={StaticResource InverseBoolConverter}}">
+                    <!-- Seller Info -->
+                    <Border Stroke="Transparent" BackgroundColor="White" Padding="20" StrokeShape="RoundRectangle 16">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="8" Opacity="0.05" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Border Stroke="Transparent" BackgroundColor="{StaticResource PrimaryDark}" WidthRequest="56" HeightRequest="56" StrokeShape="RoundRectangle 28" HorizontalOptions="Center">
+                                <Label FontFamily="MaterialSymbols" Text="storefront" FontSize="28" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Đánh giá người bán" FontFamily="InterSemiBold" FontSize="16" TextColor="{StaticResource Gray900}" HorizontalOptions="Center" />
+                            <Label Text="{Binding SellerName, StringFormat='{0}'}" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Star Rating -->
+                    <Border Stroke="Transparent" BackgroundColor="White" Padding="24,20" StrokeShape="RoundRectangle 16">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="8" Opacity="0.05" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                            <Label Text="Chất lượng sách &amp; dịch vụ" FontFamily="InterSemiBold" FontSize="15" TextColor="{StaticResource Gray900}" HorizontalOptions="Center" />
+                            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                                <Label x:Name="Star1" Text="★" FontSize="36" TextColor="#FFB300" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar1Tapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label x:Name="Star2" Text="★" FontSize="36" TextColor="#FFB300" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar2Tapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label x:Name="Star3" Text="★" FontSize="36" TextColor="#FFB300" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar3Tapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label x:Name="Star4" Text="★" FontSize="36" TextColor="#FFB300" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar4Tapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label x:Name="Star5" Text="★" FontSize="36" TextColor="#FFB300" VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnStar5Tapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding TempRatingText}" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource PrimaryDark}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Comment -->
+                    <Border Stroke="Transparent" BackgroundColor="White" Padding="20" StrokeShape="RoundRectangle 16">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="8" Opacity="0.05" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Chia sẻ trải nghiệm của bạn" FontFamily="InterSemiBold" FontSize="15" TextColor="{StaticResource Gray900}" />
+                            <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 10" BackgroundColor="{StaticResource InputBackground}" Padding="12,4">
+                                <Editor Text="{Binding Comment}" Placeholder="Nhận xét về sách và người bán..." 
+                                        HeightRequest="120" FontFamily="InterRegular" FontSize="14"
+                                        TextColor="{StaticResource Gray900}" PlaceholderColor="{StaticResource Gray500}" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Loading Overlay -->
+                <Grid IsVisible="{Binding IsSubmitting}" BackgroundColor="#80000000" InputTransparent="False" ZIndex="100" AbsoluteLayout.LayoutBounds="0,0,1,1">
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="16">
+                        <ActivityIndicator IsRunning="{Binding IsSubmitting}" Color="{StaticResource Primary}" WidthRequest="50" HeightRequest="50" />
+                        <Label Text="Đang gửi đánh giá..." FontFamily="InterMedium" FontSize="14" TextColor="White" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Button -->
+        <Border Grid.Row="2" IsVisible="{Binding IsSubmitted, Converter={StaticResource InverseBoolConverter}}" 
+                Stroke="Transparent" BackgroundColor="White" Padding="16,12">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,-2" Radius="6" Opacity="0.05" />
+            </Border.Shadow>
+            <Button Text="Gửi đánh giá" Command="{Binding SubmitReviewCommand}"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                    FontFamily="InterSemiBold" FontSize="16" HeightRequest="50" CornerRadius="8"
+                    IsEnabled="{Binding IsSubmitting, Converter={StaticResource InverseBoolConverter}}" />
+        </Border>
+    </Grid>
+</ContentPage>

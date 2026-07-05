@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.PaymentPage"
+             x:DataType="vm:PaymentViewModel"
+             Title="Thanh toán"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- Header -->
+        <Border Grid.Row="0" Stroke="Transparent" BackgroundColor="White" Padding="16,12" StrokeShape="RoundRectangle 0,0,20,20">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.05" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="arrow_back" FontSize="24" TextColor="{StaticResource Gray900}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Thanh toán" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource PrimaryDark}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="more_vert" FontSize="24" TextColor="{StaticResource Gray900}" VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1" Padding="16">
+            <VerticalStackLayout Spacing="16">
+                <!-- Success State -->
+                <Border IsVisible="{Binding PaymentSuccess}" Stroke="Transparent" BackgroundColor="White" Padding="24" StrokeShape="RoundRectangle 16" Margin="0,20">
+                    <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+                        <Border Stroke="Transparent" BackgroundColor="{StaticResource Primary}" WidthRequest="72" HeightRequest="72" StrokeShape="RoundRectangle 36" HorizontalOptions="Center">
+                            <Label FontFamily="MaterialSymbols" Text="check_circle" FontSize="40" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="Đặt hàng thành công!" FontFamily="InterBold" FontSize="22" TextColor="{StaticResource PrimaryDark}" HorizontalOptions="Center" />
+                        <Label Text="{Binding OrderResultMessage}" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" />
+                        <Button Text="Về trang chủ" Command="{Binding GoToHomeCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" FontFamily="InterSemiBold" CornerRadius="8" HeightRequest="48" Margin="0,16,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Payment Form (hidden when success) -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding PaymentSuccess, Converter={StaticResource InverseBoolConverter}}">
+                    <!-- Thông tin giao hàng -->
+                    <Border Stroke="Transparent" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 12">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.03" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Thông tin giao hàng" FontFamily="InterSemiBold" FontSize="16" TextColor="{StaticResource Gray900}" />
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Người nhận" FontFamily="InterMedium" FontSize="13" TextColor="{StaticResource Gray600}" />
+                                <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="White" Padding="12,0">
+                                    <Entry Text="{Binding BuyerName}" Placeholder="Họ và tên người nhận" TextColor="Black" PlaceholderColor="{StaticResource Gray500}" />
+                                </Border>
+                            </VerticalStackLayout>
+                            
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Số điện thoại" FontFamily="InterMedium" FontSize="13" TextColor="{StaticResource Gray600}" />
+                                <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="White" Padding="12,0">
+                                    <Entry Text="{Binding Phone}" Placeholder="Nhập số điện thoại" Keyboard="Telephone" TextColor="Black" PlaceholderColor="{StaticResource Gray500}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Địa chỉ nhận hàng" FontFamily="InterMedium" FontSize="13" TextColor="{StaticResource Gray600}" />
+                                <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="White" Padding="12,0">
+                                    <Entry Text="{Binding ShippingAddress}" Placeholder="Nhập địa chỉ nhận hàng" TextColor="Black" PlaceholderColor="{StaticResource Gray500}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Phí vận chuyển" FontFamily="InterMedium" FontSize="13" TextColor="{StaticResource Gray600}" />
+                                <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="{StaticResource InputBackground}" Padding="12">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                        <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="local_shipping" FontSize="20" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding ShippingFee, StringFormat='{0:N0} đ'}" FontFamily="InterSemiBold" FontSize="16" TextColor="{StaticResource Gray900}" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Phương thức thanh toán -->
+                    <Border Stroke="Transparent" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 12">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.03" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Phương thức thanh toán" FontFamily="InterSemiBold" FontSize="16" TextColor="{StaticResource Gray900}" />
+                            
+                            <!-- COD Payment -->
+                            <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="14,12" BackgroundColor="White">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnCodTapped" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                                    <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="payments" FontSize="24" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="Tiền mặt (COD)" FontFamily="InterMedium" FontSize="15" TextColor="{StaticResource Gray900}" />
+                                        <Label Text="Thanh toán khi nhận hàng" FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray500}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="check_circle" FontSize="22" TextColor="{StaticResource Primary}" VerticalOptions="Center" IsVisible="{Binding IsCodSelected}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Bank Transfer -->
+                            <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="14,12" BackgroundColor="White">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnBankTransferTapped" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                                    <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="account_balance" FontSize="24" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="Chuyển khoản ngân hàng" FontFamily="InterMedium" FontSize="15" TextColor="{StaticResource Gray900}" />
+                                        <Label Text="Thanh toán trực tuyến qua ngân hàng" FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray500}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="check_circle" FontSize="22" TextColor="{StaticResource Primary}" VerticalOptions="Center" IsVisible="{Binding IsBankTransferSelected}" />
+                                </Grid>
+                            </Border>
+
+                            <Label Text="Chọn phương thức thanh toán phù hợp với bạn." 
+                                   FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray500}" Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Đơn hàng tóm tắt -->
+                    <Border Stroke="Transparent" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 12">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.03" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Đơn hàng" FontFamily="InterSemiBold" FontSize="16" TextColor="{StaticResource Gray900}" Margin="0,0,0,4" />
+                            
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Text="Tạm tính" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" />
+                                <Label Grid.Column="1" Text="{Binding BooksTotal, StringFormat='{0:N0} đ'}" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray900}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Text="Phí vận chuyển" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" />
+                                <Label Grid.Column="1" Text="{Binding ShippingFee, StringFormat='{0:N0} đ'}" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray900}" />
+                            </Grid>
+                            <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,4" />
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Text="Tổng cộng" FontFamily="InterBold" FontSize="16" TextColor="{StaticResource Gray900}" />
+                                <Label Grid.Column="1" Text="{Binding TotalAmount, StringFormat='{0:N0} đ'}" FontFamily="InterBold" FontSize="16" TextColor="{StaticResource Primary}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Button -->
+        <Border Grid.Row="2" IsVisible="{Binding PaymentSuccess, Converter={StaticResource InverseBoolConverter}}" 
+                Stroke="Transparent" BackgroundColor="White" Padding="16,12">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,-2" Radius="6" Opacity="0.05" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*">
+                <Button Text="Xác nhận đặt hàng" Command="{Binding PlaceOrderCommand}" 
+                        BackgroundColor="{StaticResource Primary}" TextColor="White"
+                        FontFamily="InterSemiBold" FontSize="16" HeightRequest="50" CornerRadius="8"
+                        IsEnabled="{Binding IsProcessing, Converter={StaticResource InverseBoolConverter}}" />
+            </Grid>
+        </Border>
+
+        <!-- Loading Overlay -->
+        <Grid Grid.RowSpan="3" BackgroundColor="#80000000" IsVisible="{Binding IsProcessing}" InputTransparent="False" ZIndex="100">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="16">
+                <ActivityIndicator IsRunning="{Binding IsProcessing}" Color="{StaticResource Primary}" WidthRequest="50" HeightRequest="50" />
+                <Label Text="Đang xử lý đơn hàng..." FontFamily="InterMedium" FontSize="14" TextColor="White" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

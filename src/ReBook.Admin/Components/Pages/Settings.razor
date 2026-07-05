@@ -1,0 +1,199 @@
+@page "/admin/settings"
+@rendermode InteractiveServer
+@using ReBook.Admin.Services
+@using ReBook.Shared
+@inject ApiService ApiService
+
+<PageTitle>Cài đặt hệ thống - REBOOK Admin</PageTitle>
+
+<div class="mb-4">
+    <h3 class="fw-bold mb-1">Cài đặt hệ thống</h3>
+    <p class="text-muted mb-0">Quản lý tài khoản cá nhân và cấu hình vận hành sàn thương mại điện tử.</p>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-4 border-bottom border-2 border-light">
+    <li class="nav-item">
+        <a class="nav-link active fw-semibold text-primary border-0 border-bottom border-primary" style="border-bottom-width: 2px !important; background: transparent;" href="#">Hồ sơ</a>
+    </li>
+</ul>
+
+@if (Admin == null)
+{
+    <div class="d-flex justify-content-center p-5">
+        <div class="spinner-border text-success" role="status"></div>
+    </div>
+}
+else
+{
+    <!-- Profile Info Card -->
+    <div class="rb-card">
+        <div class="row">
+            <!-- Avatar Section -->
+            <div class="col-md-4 text-center d-flex flex-column align-items-center justify-content-center border-end">
+                <div class="position-relative mb-3">
+                    <img src="@GetAvatarUrl()" alt="Profile" class="rounded-3 shadow-sm border border-3 border-primary" style="width: 120px; height: 120px; object-fit: cover;" />
+                    <label for="avatarUpload" class="btn btn-primary rounded-circle position-absolute bottom-0 end-0 d-flex align-items-center justify-content-center p-2 shadow-sm" style="transform: translate(25%, 25%); cursor: pointer;">
+                        <span class="material-symbols-outlined fs-6 text-white">photo_camera</span>
+                    </label>
+                    <InputFile id="avatarUpload" OnChange="HandleAvatarUpload" class="d-none" accept="image/*" />
+                </div>
+                @if (!string.IsNullOrEmpty(uploadErrorMessage))
+                {
+                    <div class="text-danger small mb-2">@uploadErrorMessage</div>
+                }
+                <h5 class="fw-bold mb-1">@Admin.FullName</h5>
+                <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2 rounded-pill">Quản trị viên cấp cao</span>
+                <p class="text-muted small px-4">Thay đổi ảnh đại diện sẽ cập nhật trên toàn hệ thống ReBook.</p>
+            </div>
+            
+            <!-- Details Form -->
+            <div class="col-md-8 px-4">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted fw-semibold">Họ tên</label>
+                        <input type="text" class="form-control" @bind="fullName" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted fw-semibold">Email</label>
+                        <input type="email" class="form-control bg-light border-0" value="@Admin.Email" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted fw-semibold">Số điện thoại</label>
+                        <input type="text" class="form-control" @bind="phone" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted fw-semibold">Vai trò</label>
+                        <select class="form-select bg-light border-0" disabled>
+                            <option selected>Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-end d-flex align-items-center justify-content-end">
+                    @if (!string.IsNullOrEmpty(saveMessage))
+                    {
+                        <span class="text-success me-3 small">@saveMessage</span>
+                    }
+                    @if (!string.IsNullOrEmpty(saveErrorMessage))
+                    {
+                        <span class="text-danger me-3 small">@saveErrorMessage</span>
+                    }
+                    <button class="btn btn-rb-primary" @onclick="SaveChanges">Lưu thay đổi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private User? Admin;
+    private string? uploadErrorMessage;
+    private string fullName = string.Empty;
+    private string phone = string.Empty;
+    private string? saveMessage;
+    private string? saveErrorMessage;
+
+    protected override void OnInitialized()
+    {
+        Admin = ApiService.CurrentUser;
+        
+        // Mock fallback in case accessed without proper login context during dev
+        if (Admin == null)
+        {
+            Admin = new User 
+            { 
+                FullName = "Nguyễn Văn A", 
+                Email = "admin@rebook.com", 
+                Phone = "0987 654 321",
+                Role = UserRole.Admin 
+            };
+        }
+
+        if (Admin != null)
+        {
+            fullName = Admin.FullName;
+            phone = Admin.Phone;
+        }
+    }
+
+    private string GetAvatarUrl()
+    {
+        if (Admin == null || string.IsNullOrEmpty(Admin.AvatarUrl))
+        {
+            var name = Admin?.FullName ?? "Admin";
+            return $"https://ui-avatars.com/api/?name={Uri.EscapeDataString(name)}&background=random&size=128";
+        }
+        return Admin.AvatarUrl.StartsWith("http") ? Admin.AvatarUrl : $"http://localhost:5043{Admin.AvatarUrl}";
+    }
+
+    private async Task HandleAvatarUpload(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            var file = e.File;
+            if (file != null)
+            {
+                using var stream = file.OpenReadStream(maxAllowedSize: 1024 * 1024 * 5);
+                using var ms = new MemoryStream();
+                await stream.CopyToAsync(ms);
+                var imageBytes = ms.ToArray();
+
+                var (success, error, avatarUrl) = await ApiService.UpdateAvatar(imageBytes, file.Name);
+                if (success)
+                {
+                    uploadErrorMessage = null;
+                    if (Admin != null)
+                    {
+                        Admin.AvatarUrl = avatarUrl;
+                    }
+                    StateHasChanged();
+                }
+                else
+                {
+                    uploadErrorMessage = error;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            uploadErrorMessage = $"Lỗi tải lên: {ex.Message}";
+        }
+    }
+
+    private async Task SaveChanges()
+    {
+        if (string.IsNullOrWhiteSpace(fullName))
+        {
+            saveErrorMessage = "Vui lòng nhập họ tên.";
+            saveMessage = null;
+            return;
+        }
+
+        if (Admin != null)
+        {
+            var updatedUser = new User
+            {
+                FullName = fullName,
+                Phone = phone,
+                Email = Admin.Email,
+                Role = Admin.Role,
+                Address = Admin.Address,
+                AvatarUrl = Admin.AvatarUrl
+            };
+
+            var (success, error) = await ApiService.UpdateProfile(updatedUser);
+            if (success)
+            {
+                saveMessage = "Cập nhật hồ sơ thành công.";
+                saveErrorMessage = null;
+                Admin = ApiService.CurrentUser;
+                StateHasChanged();
+            }
+            else
+            {
+                saveErrorMessage = error;
+                saveMessage = null;
+            }
+        }
+    }
+}

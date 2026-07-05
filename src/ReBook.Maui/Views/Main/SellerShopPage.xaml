@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:shared="clr-namespace:ReBook.Shared;assembly=ReBook.Shared"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.SellerShopPage"
+             x:DataType="vm:SellerShopViewModel"
+             Title="Shop"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+            <converters:CachedImageConverter x:Key="CachedImageConverter"/>
+            <converters:ZeroConverter x:Key="ZeroConverter"/>
+            <converters:GreaterThanZeroConverter x:Key="GreaterThanZeroConverter"/>
+            <converters:StringNullOrEmptyConverter x:Key="StringNullOrEmptyConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" BackgroundColor="#F5F5F5">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="White" Padding="16,12" ColumnDefinitions="Auto,*,Auto">
+            <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="arrow_back" FontSize="24" TextColor="#333" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+            
+            <Label Grid.Column="1" 
+                   Text="Chi tiết Shop" 
+                   FontFamily="InterBold"
+                   FontSize="18" 
+                   TextColor="{StaticResource PrimaryDark}"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center"/>
+            <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="more_vert" FontSize="24" TextColor="#333" VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="16" Padding="16">
+                <!-- Loading -->
+                <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="{StaticResource Primary}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Margin="0,40"/>
+
+                <!-- Seller Profile Card -->
+                <Border BackgroundColor="White" 
+                        StrokeShape="RoundRectangle 16" 
+                        Stroke="Transparent"
+                        Padding="20"
+                        IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="8" Opacity="0.05" />
+                    </Border.Shadow>
+                    
+                    <VerticalStackLayout Spacing="20">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                            <Border Grid.Column="0" WidthRequest="70" 
+                                   HeightRequest="70" 
+                                   StrokeShape="RoundRectangle 35"
+                                   Stroke="Transparent" 
+                                   Padding="0" 
+                                   BackgroundColor="{StaticResource Secondary}">
+                                <Image Source="{Binding Seller.AvatarUrl, Converter={StaticResource CachedImageConverter}}" 
+                                       Aspect="AspectFill"/>
+                                <Label FontFamily="MaterialSymbols" Text="person" FontSize="32"
+                                       TextColor="{StaticResource Primary}"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       IsVisible="{Binding Seller.AvatarUrl, Converter={StaticResource StringNullOrEmptyConverter}}" />
+                            </Border>
+                            
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding Seller.FullName}" 
+                                       FontSize="18" 
+                                       FontFamily="InterBold"
+                                       TextColor="#333"/>
+                                
+                                <!-- Rating in 1 row -->
+                                <HorizontalStackLayout Spacing="4" VerticalOptions="Center">
+                                    <Label Text="⭐" FontSize="13" VerticalOptions="Center"/>
+                                    <Label Text="{Binding Seller.AverageRating, StringFormat='{0:F1}'}" 
+                                           FontSize="13"
+                                           FontFamily="InterMedium"
+                                           TextColor="#333" VerticalOptions="Center"/>
+                                    <Label Text="{Binding Seller.RatingCount, StringFormat='({0} đánh giá)'}" 
+                                           FontSize="13"
+                                           FontFamily="InterRegular"
+                                           TextColor="#666"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding Seller.RatingCount, Converter={StaticResource GreaterThanZeroConverter}}"/>
+                                    <Label Text="(Chưa có đánh giá)" 
+                                           FontSize="13"
+                                           FontFamily="InterRegular"
+                                           TextColor="#666"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding Seller.RatingCount, Converter={StaticResource ZeroConverter}}"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <BoxView HeightRequest="1" Color="#F0F0F0"/>
+
+                        <!-- Stats (Removed followers) -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding Books.Count}" 
+                                       FontSize="18" 
+                                       FontFamily="InterBold"
+                                       TextColor="{StaticResource PrimaryDark}"
+                                       HorizontalTextAlignment="Center"/>
+                                <Label Text="Sách đang bán" 
+                                       FontSize="13"
+                                       FontFamily="InterRegular"
+                                       TextColor="#666"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                            
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{Binding Seller.RatingCount}" 
+                                       FontSize="18" 
+                                       FontFamily="InterBold"
+                                       TextColor="{StaticResource PrimaryDark}"
+                                       HorizontalTextAlignment="Center"/>
+                                <Label Text="Đánh giá" 
+                                       FontSize="13"
+                                       FontFamily="InterRegular"
+                                       TextColor="#666"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Books Section -->
+                <VerticalStackLayout IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}" Spacing="16">
+                    <Label Text="Tủ sách của shop" 
+                           FontSize="18" 
+                           FontFamily="InterBold"
+                           TextColor="#333"
+                           Margin="4,8,0,0"/>
+
+                    <CollectionView ItemsSource="{Binding Books}"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnBookSelected">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Span="2" Orientation="Vertical" VerticalItemSpacing="12" HorizontalItemSpacing="12"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="shared:Book">
+                                <Border BackgroundColor="White"
+                                        Stroke="{StaticResource BorderColor}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12"
+                                        Padding="10">
+                                    <Border.Shadow>
+                                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.04" />
+                                    </Border.Shadow>
+                                    <Grid RowDefinitions="Auto, Auto, *, Auto" RowSpacing="6">
+                                        <Grid Grid.Row="0">
+                                            <Image Source="{Binding ImageUrl, Converter={StaticResource CachedImageConverter}}"
+                                                   Aspect="AspectFill"
+                                                   HeightRequest="120"
+                                                   BackgroundColor="{StaticResource Gray200}" />
+                                        </Grid>
+
+                                        <Label Grid.Row="1" Text="{Binding Title}"
+                                               FontFamily="InterSemiBold"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray900}"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation" />
+                                        
+                                        <Label Grid.Row="2" Text="{Binding Author}"
+                                               FontFamily="InterRegular"
+                                               FontSize="12"
+                                               VerticalOptions="Start"
+                                               TextColor="{StaticResource Gray600}"
+                                               MaxLines="1"
+                                               LineBreakMode="TailTruncation" />
+                                               
+                                        <Label Grid.Row="3" Text="{Binding SellingPrice, StringFormat='{0:N0} đ'}"
+                                               FontFamily="InterBold"
+                                               FontSize="14"
+                                               VerticalOptions="End"
+                                               TextColor="{StaticResource Primary}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="Chưa có sách nào được bán" 
+                           FontFamily="InterRegular"
+                           FontSize="14"
+                           TextColor="#999"
+                           HorizontalTextAlignment="Center"
+                           IsVisible="{Binding Books.Count, Converter={StaticResource ZeroConverter}}"
+                           Margin="0,24"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

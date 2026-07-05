@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "WYdFHhXoTXs=",
+  "success": true,
+  "projectFilePath": "D:\\Code\\job\\ReBook\\src\\ReBook.Admin\\ReBook.Admin.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.9\\microsoft.aspnetcore.app.internal.assets.10.0.9.nupkg.sha512"
+  ],
+  "logs": []
+}

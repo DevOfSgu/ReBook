@@ -1,0 +1,144 @@
+@page "/admin/content-moderation"
+@rendermode InteractiveServer
+@using ReBook.Admin.Services
+@using ReBook.Shared
+@inject ApiService ApiService
+
+<PageTitle>Kiểm duyệt nội dung - REBOOK Admin</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">Kiểm duyệt nội dung - Tin đăng sách</h3>
+        <p class="text-muted mb-0">Xem xét, ẩn hoặc xóa các tin đăng bị báo cáo bởi người dùng hoặc hệ thống tự động.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/admin/orders" class="btn btn-rb-primary"><span class="material-symbols-outlined fs-5">assignment</span> Quản lý đơn hàng</a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="rb-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="text-muted fw-semibold text-uppercase" style="font-size: 0.85rem;">Tổng tin đăng đang hoạt động</span>
+                <span class="material-symbols-outlined text-muted">inventory_2</span>
+            </div>
+            <div class="d-flex align-items-end gap-2">
+                <h2 class="fw-bold mb-0">@ActiveCount.ToString("N0")</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="rb-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="text-muted fw-semibold text-uppercase" style="font-size: 0.85rem;">Tin đăng đã ẩn</span>
+                <span class="material-symbols-outlined text-muted">visibility_off</span>
+            </div>
+            <div class="d-flex align-items-end gap-2">
+                <h2 class="fw-bold mb-0">@HiddenCount.ToString("N0")</h2>
+            </div>
+        </div>
+    </div>
+</div>    <div class="rb-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="text-muted" style="font-size: 0.9rem;">
+            Sắp xếp: <strong>Ngày đăng (Mới nhất)</strong>
+        </div>
+    </div>
+
+    @if (Books == null)
+    {
+        <div class="d-flex justify-content-center p-5">
+            <div class="spinner-border text-success" role="status"></div>
+        </div>
+    }
+    else
+    {
+        <table class="rb-table">
+            <thead>
+                <tr>
+                    <th>Ảnh</th>
+                    <th>Tiêu đề sách & Chi tiết</th>
+                    <th>Người bán</th>
+                    <th>Giá</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Books)
+                {
+                    <tr>
+                        <td style="width: 80px;">
+                            <img src="@(string.IsNullOrEmpty(book.ImageUrl) ? "dotnet_bot.png" : book.ImageUrl)" alt="Cover" class="rounded border" style="width: 50px; height: 65px; object-fit: cover;" />
+                        </td>
+                        <td>
+                            <div class="fw-bold mb-1">@book.Title</div>
+                            <div class="text-muted" style="font-size: 0.85rem;">
+                                @book.Author • @book.Condition
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 0.8rem; font-weight: bold;">
+                                    @(book.SellerName.Length > 0 ? book.SellerName.Substring(0, 1).ToUpper() : "U")
+                                </div>
+                                <span>@book.SellerName</span>
+                            </div>
+                        </td>
+                        <td class="fw-semibold">@book.SellingPrice.ToString("N0")đ</td>
+                        <td>
+                            @if (book.IsHidden)
+                            {
+                                <span class="rb-badge inactive"><span class="material-symbols-outlined" style="font-size: 1rem;">visibility_off</span> Đã ẩn</span>
+                            }
+                            else
+                            {
+                                <span class="rb-badge active"><span class="material-symbols-outlined" style="font-size: 1rem;">check_circle</span> Hoạt động</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (book.IsHidden)
+                            {
+                                <button class="btn btn-sm btn-rb-outline" @onclick="() => ToggleHide(book)">
+                                    <span class="material-symbols-outlined" style="font-size: 1.1rem;">visibility</span> Khôi phục
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-danger d-inline-flex align-items-center gap-1" @onclick="() => ToggleHide(book)">
+                                    <span class="material-symbols-outlined" style="font-size: 1.1rem;">block</span> Ẩn
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+    private List<Book>? Books;
+    private int ActiveCount => Books?.Count(b => !b.IsHidden) ?? 0;
+    private int HiddenCount => Books?.Count(b => b.IsHidden) ?? 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        Books = await ApiService.GetBooks();
+    }
+
+    private async Task ToggleHide(Book book)
+    {
+        var success = await ApiService.ToggleHideBook(book.Id);
+        if (success)
+        {
+            book.IsHidden = !book.IsHidden;
+        }
+    }
+}

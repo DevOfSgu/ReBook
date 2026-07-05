@@ -1,0 +1,1 @@
+# Placeholder to ensure wwwroot is created so StaticFiles middleware mounts successfully at startup

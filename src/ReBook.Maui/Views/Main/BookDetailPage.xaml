@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.BookDetailPage"
+             x:DataType="vm:BookDetailViewModel"
+             Title="Chi tiết sách"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:BookConditionConverter x:Key="ConditionConverter"/>
+            <converters:CachedImageConverter x:Key="CachedImageConverter"/>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+            <converters:ZeroConverter x:Key="ZeroConverter"/>
+            <converters:GreaterThanZeroConverter x:Key="GreaterThanZeroConverter"/>
+            <converters:StringNullOrEmptyConverter x:Key="StringNullOrEmptyConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="{StaticResource PageBackground}">
+        <Grid Grid.Row="0" BackgroundColor="White" Padding="16,12" ColumnDefinitions="Auto,*,Auto">
+            <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="arrow_back" FontSize="24" TextColor="{StaticResource Gray900}" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Grid.Column="1" Text="Rebook" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource PrimaryDark}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+            <Label Grid.Column="2" WidthRequest="24"/>
+        </Grid>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="0">
+                <!-- Loading -->
+                <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="{StaticResource Primary}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Margin="0,40"/>
+
+                <Grid IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <CarouselView ItemsSource="{Binding Images}"
+                                  Position="{Binding CurrentImageIndex}"
+                                  IndicatorView="indicatorView"
+                                  HeightRequest="360"
+                                  Loop="False">
+                        <CarouselView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Image Source="{Binding ., Converter={StaticResource CachedImageConverter}}" 
+                                       Aspect="AspectFill"
+                                       BackgroundColor="{StaticResource Gray200}"/>
+                            </DataTemplate>
+                        </CarouselView.ItemTemplate>
+                    </CarouselView>
+                    
+                    <IndicatorView x:Name="indicatorView"
+                                   IndicatorColor="{StaticResource Gray400}"
+                                   SelectedIndicatorColor="{StaticResource PrimaryDark}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="End"
+                                   Margin="0,0,0,16"/>
+                </Grid>
+
+                <VerticalStackLayout Padding="20" Spacing="24" IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <!-- Book Info -->
+                    <Grid ColumnDefinitions="*">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="{Binding Book.Title}" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource Gray900}"/>
+                            <Label Text="{Binding Book.Author}" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}"/>
+                            <HorizontalStackLayout Spacing="12" Margin="0,8,0,0" VerticalOptions="Center">
+                                <Label Text="{Binding Book.SellingPrice, StringFormat='{0:N0}đ'}" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource PrimaryDark}" VerticalOptions="Center"/>
+                                <Border Stroke="Transparent" BackgroundColor="#B2DFDB" StrokeShape="RoundRectangle 12" Padding="10,4" VerticalOptions="Center">
+                                    <Label Text="{Binding Book.Condition, Converter={StaticResource ConditionConverter}}" FontFamily="InterMedium" FontSize="12" TextColor="{StaticResource PrimaryDark}"/>
+                                </Border>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Divider -->
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray200}"/>
+
+                    <!-- Seller Info -->
+                    <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="16">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.04" />
+                        </Border.Shadow>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Border Grid.Column="0" Stroke="Transparent" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource Secondary}">
+                                <Image Source="{Binding Book.Seller.AvatarUrl, Converter={StaticResource CachedImageConverter}}" Aspect="AspectFill" />
+                                <Label FontFamily="MaterialSymbols" Text="person" FontSize="22" TextColor="{StaticResource Primary}"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       IsVisible="{Binding Book.Seller.AvatarUrl, Converter={StaticResource StringNullOrEmptyConverter}}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding Book.Seller.FullName}" FontFamily="InterMedium" FontSize="14" TextColor="{StaticResource Gray900}"/>
+                                <Label Text="Xem shop" FontFamily="InterMedium" FontSize="12" TextColor="{StaticResource PrimaryDark}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding GoToSellerShopCommand}"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2" Text="Gọi điện" BackgroundColor="{StaticResource PrimaryDark}" TextColor="White" CornerRadius="16" FontSize="13" FontFamily="InterMedium" Padding="12,0" HeightRequest="32" VerticalOptions="Center" Command="{Binding CallSellerCommand}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Description -->
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Mô tả chi tiết" FontFamily="InterMedium" FontSize="15" TextColor="{StaticResource Gray900}"/>
+                        <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 12" Padding="16">
+                            <Label Text="{Binding Book.Description}" FontFamily="InterRegular" FontSize="14" TextColor="{StaticResource Gray600}" LineBreakMode="WordWrap"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Bar -->
+        <Grid Grid.Row="2" BackgroundColor="{StaticResource InputBackground}" Padding="20,12,20,16">
+            <!-- Còn hàng: hiện nút mua -->
+            <Button Text="Thêm vào giỏ hàng"
+                    FontFamily="InterSemiBold"
+                    BackgroundColor="{StaticResource PrimaryDark}"
+                    TextColor="White"
+                    CornerRadius="8"
+                    FontSize="15"
+                    HeightRequest="48"
+                    Command="{Binding AddToCartCommand}"
+                    IsVisible="{Binding IsAvailable}"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"/>
+            <!-- Hết hàng: hiện thông báo -->
+            <Border Stroke="Transparent" BackgroundColor="{StaticResource Gray300}" StrokeShape="RoundRectangle 8"
+                    HeightRequest="48" IsVisible="{Binding IsAvailable, Converter={StaticResource InverseBoolConverter}}">
+                <Label Text="Hết hàng" FontFamily="InterSemiBold" FontSize="15"
+                       TextColor="{StaticResource Gray600}"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
+

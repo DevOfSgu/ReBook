@@ -1,0 +1,66 @@
+@rendermode InteractiveServer
+<div class="top-row px-4 d-flex align-items-center justify-content-center border-bottom border-light" style="padding-top: 0.5rem; padding-bottom: 0.5rem; height: auto;">
+    <a class="navbar-brand m-0 p-0" href="">
+        <img src="/logo.png" alt="ReBook Logo" height="70" />
+    </a>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column py-3">
+        
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/admin" Match="NavLinkMatch.All">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">dashboard</span> Tổng quan
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/admin/content-moderation">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">inventory_2</span> Kiểm duyệt nội dung
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/admin/orders">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">assignment</span> Quản lý đơn hàng
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/admin/users">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">group</span> Quản lý người dùng
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/admin/settings">
+                <span class="material-symbols-outlined nav-icon" aria-hidden="true">settings</span> Cài đặt
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3 mt-4 border-top border-light pt-3">
+            <button class="nav-link btn w-100 text-start d-flex align-items-center gap-2 border-0 px-3 py-2 text-danger" 
+                    style="background-color: #FEF2F2; border-radius: 8px; transition: all 0.2s ease-in-out; font-weight: 500;"
+                    @onclick="HandleLogout"
+                    onmouseover="this.style.backgroundColor='#FEE2E2'"
+                    onmouseout="this.style.backgroundColor='#FEF2F2'">
+                <span class="material-symbols-outlined nav-icon text-danger" style="margin: 0;" aria-hidden="true">logout</span> 
+                <span>Đăng xuất</span>
+            </button>
+        </div>
+
+    </nav>
+</div>
+
+@code {
+    [Inject] private ApiService ApiService { get; set; } = default!;
+    [Inject] private NavigationManager NavigationManager { get; set; } = default!;
+
+    private void HandleLogout()
+    {
+        ApiService.Logout();
+        NavigationManager.NavigateTo("/login");
+    }
+}

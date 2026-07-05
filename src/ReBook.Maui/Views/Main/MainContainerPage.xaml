@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:converters="clr-namespace:ReBook.Maui.Converters"
+             x:Class="ReBook.Maui.Views.Main.MainContainerPage"
+             BackgroundColor="{StaticResource PageBackground}"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+             x:DataType="viewmodels:MainContainerViewModel">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converters:BoolToLayoutConverter x:Key="BoolToLayoutConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*, Auto">
+
+        <!-- CONTENT AREA (Row 0) -->
+        <Grid Grid.Row="0">
+            <!-- Tab 0: Home -->
+            <Grid IsVisible="{Binding IsHomeSelected}">
+                <ContentView x:Name="HomeContentContainer" />
+            </Grid>
+
+            <!-- Tab 1: Search -->
+            <Grid IsVisible="{Binding IsSearchSelected}">
+                <ContentView x:Name="SearchContentContainer" />
+            </Grid>
+
+            <!-- Tab 2: Sell -->
+            <Grid IsVisible="{Binding IsSellSelected}">
+                <ContentView x:Name="SellContentContainer" />
+            </Grid>
+
+            <!-- Tab 3: Cart -->
+            <Grid IsVisible="{Binding IsCartSelected}">
+                <ContentView x:Name="CartContentContainer" />
+            </Grid>
+
+            <!-- Tab 4: Profile -->
+            <Grid IsVisible="{Binding IsProfileSelected}">
+                <ContentView x:Name="ProfileContentContainer" />
+            </Grid>
+        </Grid>
+
+        <!-- CUSTOM BOTTOM TAB BAR (Row 1) -->
+        <Border Grid.Row="1" Stroke="Transparent" BackgroundColor="White" HeightRequest="75" StrokeShape="RoundRectangle 16,16,0,0">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,-4" Radius="12" Opacity="0.08" />
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*,*,*" Margin="0,5,0,5">
+
+                <!-- Tab 0: Home -->
+                <Border Grid.Column="0" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="4,4" Margin="2" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsHomeSelected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Secondary}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsHomeSelected}" Value="False">
+                            <Setter Property="BackgroundColor" Value="Transparent" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SwitchTabCommand}" CommandParameter="0" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="1" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label FontFamily="MaterialSymbols" Text="home" FontSize="22" HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsHomeSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsHomeSelected}" Value="False">
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Text="Trang chủ" FontSize="10" FontFamily="InterMedium" LineBreakMode="NoWrap" HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsHomeSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsHomeSelected}" Value="False">
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tab 1: Search -->
+                <Border Grid.Column="1" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="4,4" Margin="2" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsSearchSelected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Secondary}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsSearchSelected}" Value="False">
+                            <Setter Property="BackgroundColor" Value="Transparent" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SwitchTabCommand}" CommandParameter="1" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="1" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label FontFamily="MaterialSymbols" Text="search" FontSize="22" HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSearchSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSearchSelected}" Value="False">
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Text="Tìm kiếm" FontSize="10" FontFamily="InterMedium" LineBreakMode="NoWrap" HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSearchSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSearchSelected}" Value="False">
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tab 2 Placeholder (Empty area for floating button) -->
+                <Grid Grid.Column="2" />
+
+                <!-- Tab 3: Cart -->
+                <Border Grid.Column="3" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="4,4" Margin="2" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsCartSelected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Secondary}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsCartSelected}" Value="False">
+                            <Setter Property="BackgroundColor" Value="Transparent" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SwitchTabCommand}" CommandParameter="3" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="1" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label FontFamily="MaterialSymbols" Text="shopping_cart" FontSize="22" HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsCartSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsCartSelected}" Value="False">
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Text="Giỏ hàng" FontSize="10" FontFamily="InterMedium" LineBreakMode="NoWrap" HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsCartSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsCartSelected}" Value="False">
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tab 4: Profile -->
+                <Border Grid.Column="4" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="4,4" Margin="2" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsProfileSelected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Secondary}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsProfileSelected}" Value="False">
+                            <Setter Property="BackgroundColor" Value="Transparent" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SwitchTabCommand}" CommandParameter="4" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="1" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label FontFamily="MaterialSymbols" Text="person" FontSize="22" HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsProfileSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsProfileSelected}" Value="False">
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Text="Hồ sơ" FontSize="10" FontFamily="InterMedium" LineBreakMode="NoWrap" HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsProfileSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsProfileSelected}" Value="False">
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- FLOATING SELL BUTTON -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*" ZIndex="10" InputTransparent="True" CascadeInputTransparent="False">
+            <Border Grid.Column="2" Stroke="Transparent" BackgroundColor="{StaticResource Primary}"
+                    WidthRequest="56" HeightRequest="56" StrokeShape="RoundRectangle 28"
+                    VerticalOptions="Center" HorizontalOptions="Center" TranslationY="-18"
+                    InputTransparent="False">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="6" Opacity="0.15" />
+                </Border.Shadow>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SwitchTabCommand}" CommandParameter="2" />
+                </Border.GestureRecognizers>
+                <Label FontFamily="MaterialSymbols" Text="add" FontSize="30" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </Grid>
+
+        <!-- CHATBOT FAB (spans both rows, floats over all content) -->
+        <Grid Grid.Row="0" Grid.RowSpan="2" ZIndex="20" InputTransparent="True" CascadeInputTransparent="False"
+              HorizontalOptions="Fill" VerticalOptions="Fill">
+
+            <!-- Chat FAB button (shown when chat is closed) - positioned at bottom-right, shifted up to avoid blocking cart checkout -->
+            <Border Stroke="Transparent" BackgroundColor="{StaticResource PrimaryDark}"
+                    WidthRequest="54" HeightRequest="54" StrokeShape="RoundRectangle 27"
+                    HorizontalOptions="End" VerticalOptions="End" Margin="0,0,16,160"
+                    IsVisible="{Binding IsChatVisible, Converter={StaticResource InverseBoolConverter}}"
+                    InputTransparent="False">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.25" />
+                </Border.Shadow>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ToggleChatCommand}" />
+                </Border.GestureRecognizers>
+                <Label FontFamily="MaterialSymbols" Text="chat" FontSize="24" TextColor="White"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <!-- Chat Overlay (shown when chat is open) -->
+            <Grid IsVisible="{Binding IsChatVisible}" BackgroundColor="#80000000" InputTransparent="False"
+                  HorizontalOptions="Fill" VerticalOptions="Fill">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ToggleChatCommand}" />
+                </Grid.GestureRecognizers>
+
+                <!-- Chat popup panel (bottom - fixed 460px, no clipping Border wrapper) -->
+                <Grid HeightRequest="460"
+                      VerticalOptions="End"
+                      HorizontalOptions="Fill"
+                      RowDefinitions="Auto, *, Auto"
+                      InputTransparent="False">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer /> <!-- Prevent tap-through to close the chat -->
+                    </Grid.GestureRecognizers>
+
+                    <!-- Header (rounded top corners only here) -->
+                    <Border Grid.Row="0" Stroke="Transparent" BackgroundColor="{StaticResource PrimaryDark}"
+                            StrokeShape="RoundRectangle 20,20,0,0" Padding="16,14" HorizontalOptions="Fill">
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <Border Grid.Column="0" Stroke="Transparent" BackgroundColor="#FFFFFF30"
+                                    WidthRequest="32" HeightRequest="32" StrokeShape="RoundRectangle 16">
+                                <Label FontFamily="MaterialSymbols" Text="smart_toy" FontSize="18" TextColor="White"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="12,0,0,0" Spacing="2">
+                                <Label Text="Chat hỗ trợ" FontFamily="InterBold" FontSize="15" TextColor="White" />
+                                <Label Text="Trợ lý ảo ReBook" FontFamily="InterRegular" FontSize="11" TextColor="#FFFFFFB0" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="close" FontSize="22"
+                                   TextColor="White" VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ToggleChatCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </Border>
+
+                    <!-- Messages area (scrollable, takes remaining height) -->
+                    <Grid Grid.Row="1" BackgroundColor="White" Padding="12,8" HorizontalOptions="Fill" VerticalOptions="Fill">
+                        <CollectionView ItemsSource="{Binding ChatMessages}"
+                                        ItemsUpdatingScrollMode="KeepLastItemInView"
+                                        HorizontalOptions="Fill"
+                                        VerticalOptions="Fill"
+                                        BackgroundColor="Transparent">
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:ChatMessageViewModel">
+                                    <Grid Padding="2,0" HorizontalOptions="Fill">
+                                        <Border Stroke="Transparent"
+                                                BackgroundColor="{Binding BubbleColor}"
+                                                StrokeShape="RoundRectangle 16" Padding="14,10"
+                                                HorizontalOptions="{Binding IsUser, Converter={StaticResource BoolToLayoutConverter}}"
+                                                MaximumWidthRequest="280">
+                                            <Label Text="{Binding Text}" FontFamily="InterRegular" FontSize="14"
+                                                   TextColor="{Binding TextColor}" LineBreakMode="WordWrap" />
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <!-- Typing indicator -->
+                        <HorizontalStackLayout IsVisible="{Binding IsChatSending}"
+                                               Margin="12,0" VerticalOptions="End" Padding="0,0,0,8">
+                            <Border Stroke="Transparent" BackgroundColor="#F0F0F0" StrokeShape="RoundRectangle 12" Padding="14,10">
+                                <HorizontalStackLayout Spacing="4">
+                                    <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" Color="{StaticResource Gray400}" />
+                                    <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" Color="{StaticResource Gray400}" />
+                                    <BoxView WidthRequest="6" HeightRequest="6" CornerRadius="3" Color="{StaticResource Gray400}" />
+                                </HorizontalStackLayout>
+                            </Border>
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <!-- Input Bar (always at bottom, Row 2) -->
+                    <Grid Grid.Row="2" ColumnDefinitions="*, Auto" ColumnSpacing="8"
+                          BackgroundColor="White" Padding="16,12,16,24" HorizontalOptions="Fill">
+
+                        <!-- Input Field -->
+                        <Border Grid.Column="0" Stroke="#E0E0E0" StrokeThickness="1"
+                                StrokeShape="RoundRectangle 20"
+                                BackgroundColor="{StaticResource InputBackground}" Padding="16,0,12,0"
+                                HorizontalOptions="Fill" VerticalOptions="Center" HeightRequest="40">
+                            <Grid ColumnDefinitions="*">
+                                <Entry Grid.Column="0" Text="{Binding ChatInput}" Placeholder="Nhập tin nhắn..."
+                                       FontFamily="InterRegular" FontSize="14"
+                                       TextColor="{StaticResource Gray900}"
+                                       PlaceholderColor="{StaticResource Gray500}"
+                                       HorizontalOptions="Fill" VerticalOptions="Center" BackgroundColor="Transparent"
+                                       ReturnType="Send" ReturnCommand="{Binding SendChatCommand}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Send Button -->
+                        <Border Grid.Column="1" Stroke="Transparent" BackgroundColor="{StaticResource PrimaryDark}"
+                                WidthRequest="40" HeightRequest="40" StrokeShape="RoundRectangle 20"
+                                VerticalOptions="Center" HorizontalOptions="End" Margin="8,0,0,0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SendChatCommand}" />
+                            </Border.GestureRecognizers>
+                            <Label FontFamily="MaterialSymbols" Text="send" FontSize="18" TextColor="White"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                </Grid>
+            </Grid>
+        </Grid>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,280 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReBook.Maui.ViewModels.Main"
+             xmlns:shared="clr-namespace:ReBook.Shared"
+             xmlns:mct="clr-namespace:CommunityToolkit.Maui.Converters;assembly=CommunityToolkit.Maui"
+             x:Class="ReBook.Maui.Views.Main.AddBookPage"
+             x:DataType="viewmodels:AddBookViewModel">
+
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <mct:IsNullConverter x:Key="IsNullConverter" />
+            <mct:IsNotNullConverter x:Key="IsNotNullConverter" />
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <!-- HEADER BAR (Row 0) -->
+        <Border Grid.Row="0" Stroke="Transparent" BackgroundColor="White" Padding="16,12" HeightRequest="60">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.05" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto, *, Auto" VerticalOptions="Center">
+                <!-- Back Button (returns to Home tab) -->
+                <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="arrow_back" FontSize="24" TextColor="{StaticResource Gray900}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                
+                <Label Grid.Column="1" Text="Thêm sách mới" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource Gray900}" HorizontalOptions="Center" VerticalOptions="Center" />
+                
+                <!-- Help Button -->
+                <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="help" FontSize="24" TextColor="{StaticResource Gray600}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowHelpCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+        </Border>
+
+        <!-- CONTENT SCROLL AREA (Row 1) -->
+        <ScrollView Grid.Row="1" Padding="16">
+            <VerticalStackLayout Spacing="16">
+
+                <!-- CARD 1: IMAGE SELECTORS -->
+                <Border Stroke="Transparent" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 12">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.03" />
+                    </Border.Shadow>
+                    
+                    <VerticalStackLayout Spacing="12">
+                        <!-- Header & Count -->
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="Hình ảnh sản phẩm" FontFamily="InterSemiBold" FontSize="15" TextColor="{StaticResource Gray900}" />
+                            <Label Grid.Column="1" Text="{Binding ImageCountText}" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Primary}" />
+                        </Grid>
+
+                        <!-- Image Grid -->
+                        <Grid ColumnDefinitions="2*, 1*" ColumnSpacing="12" HeightRequest="180">
+                            <!-- Left: Cover Image Selector (Large) -->
+                            <Border Grid.Column="0" Stroke="{StaticResource BorderColor}" StrokeDashArray="4,4" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="{StaticResource InputBackground}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectImageCommand}" CommandParameter="Cover" />
+                                </Border.GestureRecognizers>
+                                <Grid>
+                                    <!-- Image if loaded -->
+                                    <Image Source="{Binding ImageSourceCover}" Aspect="AspectFill" IsVisible="{Binding ImageSourceCover, Converter={StaticResource IsNotNullConverter}}" />
+                                    <!-- Placeholder if null -->
+                                    <VerticalStackLayout Spacing="8" VerticalOptions="Center" HorizontalOptions="Center" IsVisible="{Binding ImageSourceCover, Converter={StaticResource IsNullConverter}}">
+                                        <Label FontFamily="MaterialSymbols" Text="photo_camera" FontSize="32" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                                        <Label Text="Ảnh bìa" FontFamily="InterMedium" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+
+                            <!-- Right: Side Images Selectors (Small) -->
+                            <Grid Grid.Column="1" RowDefinitions="*, *" RowSpacing="12">
+                                <!-- Top Right: Back cover image -->
+                                <Border Grid.Row="0" Stroke="{StaticResource BorderColor}" StrokeDashArray="4,4" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="{StaticResource InputBackground}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SelectImageCommand}" CommandParameter="Back" />
+                                    </Border.GestureRecognizers>
+                                    <Grid>
+                                        <Image Source="{Binding ImageSourceBack}" Aspect="AspectFill" IsVisible="{Binding ImageSourceBack, Converter={StaticResource IsNotNullConverter}}" />
+                                        <VerticalStackLayout Spacing="4" VerticalOptions="Center" HorizontalOptions="Center" IsVisible="{Binding ImageSourceBack, Converter={StaticResource IsNullConverter}}">
+                                            <Label FontFamily="MaterialSymbols" Text="add" FontSize="20" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                                            <Label Text="MẶT SAU" FontFamily="InterMedium" FontSize="10" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Bottom Right: Inside book image -->
+                                <Border Grid.Row="1" Stroke="{StaticResource BorderColor}" StrokeDashArray="4,4" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="{StaticResource InputBackground}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SelectImageCommand}" CommandParameter="Inside" />
+                                    </Border.GestureRecognizers>
+                                    <Grid>
+                                        <Image Source="{Binding ImageSourceInside}" Aspect="AspectFill" IsVisible="{Binding ImageSourceInside, Converter={StaticResource IsNotNullConverter}}" />
+                                        <VerticalStackLayout Spacing="4" VerticalOptions="Center" HorizontalOptions="Center" IsVisible="{Binding ImageSourceInside, Converter={StaticResource IsNullConverter}}">
+                                            <Label FontFamily="MaterialSymbols" Text="add" FontSize="20" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                                            <Label Text="BÊN TRONG" FontFamily="InterMedium" FontSize="10" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+
+                        <!-- Upload Suggestion Box (Light Blue/Cyan Alert) -->
+                        <Border Stroke="Transparent" BackgroundColor="#E0F7FA" Padding="12" StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="8">
+                                <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="info" FontSize="18" TextColor="#006064" VerticalOptions="Start" />
+                                <Label Grid.Column="1" Text="Tải lên ít nhất 3 ảnh để bán nhanh hơn. Hãy chụp rõ các góc và trang bị hư hại (nếu có)." 
+                                       FontFamily="InterRegular" FontSize="12" TextColor="#006064" LineBreakMode="WordWrap" />
+                                </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- CARD 2: BOOK DETAILS FORM -->
+                <Border Stroke="Transparent" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 12">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.03" />
+                    </Border.Shadow>
+                    
+                    <VerticalStackLayout Spacing="16">
+                        <!-- Tên sách -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Tên sách" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                            <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                                <Entry Text="{Binding Title}" Placeholder="Ví dụ: Nhà Giả Kim" TextColor="Black" PlaceholderColor="{StaticResource Gray500}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Tác giả -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Tác giả" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                            <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                                <Entry Text="{Binding Author}" Placeholder="Tên tác giả hoặc dịch giả" TextColor="Black" PlaceholderColor="{StaticResource Gray500}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Thể loại & Tình trạng -->
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                            <!-- Thể loại -->
+                            <VerticalStackLayout Grid.Column="0" Spacing="8">
+                                <Label Text="Thể loại" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                                <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="8,0">
+                                    <Picker SelectedItem="{Binding SelectedCategory}" 
+                                            ItemsSource="{Binding Categories}"
+                                            ItemDisplayBinding="{Binding Name}"
+                                            Title="Chọn thể loại"
+                                            TextColor="Black" TitleColor="{StaticResource Gray500}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Tình trạng -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="8">
+                                <Label Text="Tình trạng" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                                <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="8,0">
+                                    <Picker SelectedItem="{Binding SelectedCondition}" 
+                                            ItemsSource="{Binding Conditions}"
+                                            Title="Chọn tình trạng"
+                                            TextColor="Black" TitleColor="{StaticResource Gray500}"/>
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Số lượng -->
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Số lượng" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                                <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0" HeightRequest="48">
+                                    <Grid ColumnDefinitions="Auto, *, Auto">
+                                        <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="remove" FontSize="20" TextColor="{StaticResource Primary}" VerticalOptions="Center">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding DecreaseQuantityCommand}" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                        <Label Grid.Column="1" Text="{Binding Quantity}" FontFamily="InterBold" FontSize="18" TextColor="{StaticResource Gray900}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="add" FontSize="20" TextColor="{StaticResource Primary}" VerticalOptions="Center">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding IncreaseQuantityCommand}" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- CARD 3: PRICING & DESCRIPTION & ADDRESS -->
+                <Border Stroke="Transparent" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 12">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.03" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="16">
+                        <!-- Giá cả -->
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                            <!-- Giá gốc -->
+                            <VerticalStackLayout Grid.Column="0" Spacing="8">
+                                <Label Text="Giá gốc (đ)" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                                <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                                    <Entry Text="{Binding CoverPriceText}" Keyboard="Numeric" TextColor="Black" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Giá bán -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="8">
+                                <Label Text="Giá bán (đ)" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                                <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                                    <Entry Text="{Binding SellingPriceText}" Keyboard="Numeric" TextColor="Black" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Suggestion Price Box Removed -->                        <!-- Mô tả chi tiết -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Mô tả chi tiết" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                            <Border Stroke="{StaticResource BorderColor}" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="White">
+                                <VerticalStackLayout>
+                                    <!-- Toolbar -->
+                                    <Grid ColumnDefinitions="Auto, Auto, Auto, *" Padding="8,4" BackgroundColor="{StaticResource InputBackground}">
+                                        <Label Grid.Column="0" FontFamily="MaterialSymbols" Text="format_bold" FontSize="20" TextColor="{StaticResource Gray600}" Margin="0,0,16,0" />
+                                        <Label Grid.Column="1" FontFamily="MaterialSymbols" Text="format_italic" FontSize="20" TextColor="{StaticResource Gray600}" Margin="0,0,16,0" />
+                                        <Label Grid.Column="2" FontFamily="MaterialSymbols" Text="format_list_bulleted" FontSize="20" TextColor="{StaticResource Gray600}" />
+                                    </Grid>
+                                    <!-- Divider -->
+                                    <BoxView HeightRequest="1" Color="{StaticResource BorderColor}" />
+                                    <!-- Editor -->
+                                    <Editor Text="{Binding Description}" 
+                                            Placeholder="Mô tả về tình trạng vật lý (có nếp gấp góc, có gạch chân, vết ố...) và nội dung sơ lược." 
+                                            HeightRequest="120" 
+                                            Margin="8" 
+                                            TextColor="Black" 
+                                            PlaceholderColor="{StaticResource Gray500}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Địa chỉ lấy hàng -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Địa chỉ lấy hàng" FontFamily="InterSemiBold" FontSize="14" TextColor="{StaticResource Gray900}" />
+                            <Border Stroke="Transparent" BackgroundColor="{StaticResource InputBackground}" StrokeShape="RoundRectangle 8" Padding="12,0">
+                                <Entry Text="{Binding PickupAddress}" Placeholder="Nhập địa chỉ lấy sách để shipper đến nhận" TextColor="Black" PlaceholderColor="{StaticResource Gray500}" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Terms Text -->
+                <Label Text="Bằng cách đăng tin, bạn đồng ý với Điều khoản sử dụng của Rebook." 
+                       FontFamily="InterRegular" FontSize="12" TextColor="{StaticResource Gray500}" 
+                       HorizontalTextAlignment="Center" Margin="0,10,0,20" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- BOTTOM BUTTON BAR (Row 2) -->
+        <Border Grid.Row="2" Stroke="Transparent" BackgroundColor="White" Padding="16,12" HeightRequest="80">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,-2" Radius="6" Opacity="0.05" />
+            </Border.Shadow>
+            
+            <Grid ColumnDefinitions="*" VerticalOptions="Center">
+                <!-- Publish -->
+                <Button Grid.Column="0" Text="Đăng tin" Command="{Binding PublishBookCommand}" 
+                        BackgroundColor="{StaticResource Primary}" TextColor="White"
+                        FontFamily="InterSemiBold" FontSize="16" HeightRequest="50" CornerRadius="8" />
+            </Grid>
+        </Border>
+
+        <!-- Loading overlay -->
+        <Grid Grid.RowSpan="3" BackgroundColor="#80000000" IsVisible="{Binding IsBusy}" InputTransparent="False" ZIndex="100">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" Color="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="50" HeightRequest="50" />
+        </Grid>
+    </Grid>
+</ContentView>
