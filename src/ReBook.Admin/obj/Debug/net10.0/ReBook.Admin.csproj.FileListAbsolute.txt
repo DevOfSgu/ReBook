@@ -87,3 +87,4 @@ D:\Code\job\ReBook\src\ReBook.Admin\obj\Debug\net10.0\refint\ReBook.Admin.dll
 D:\Code\job\ReBook\src\ReBook.Admin\obj\Debug\net10.0\ReBook.Admin.pdb
 D:\Code\job\ReBook\src\ReBook.Admin\obj\Debug\net10.0\ReBook.Admin.genruntimeconfig.cache
 D:\Code\job\ReBook\src\ReBook.Admin\obj\Debug\net10.0\ref\ReBook.Admin.dll
+D:\Code\job\ReBook\src\ReBook.Admin\obj\Debug\net10.0\ReBook.Admin.sourcelink.json

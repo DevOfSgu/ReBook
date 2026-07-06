@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReBook.Admin")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d78b5ac2c625b68eed8ec75dcf5bdbf13f83359b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReBook.Admin")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReBook.Admin")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

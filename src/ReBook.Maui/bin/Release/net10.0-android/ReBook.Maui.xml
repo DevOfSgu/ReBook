@@ -1,0 +1,1665 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ReBook.Maui</name>
+    </assembly>
+    <members>
+        <member name="M:ReBook.Maui.App.SwitchToMainShell">
+            <summary>
+            Call this after successful login to swap from LoginPage to AppShell (MainContainerPage).
+            </summary>
+        </member>
+        <member name="M:ReBook.Maui.App.SwitchToLoginPage">
+            <summary>
+            Call when user is locked/logged out to swap back to LoginPage.
+            </summary>
+        </member>
+        <member name="T:ReBook.Maui.Converters.StringNullOrEmptyConverter">
+            <summary>
+            Returns true when the string value is null or empty (for showing fallback icon),
+            false when it has a value (for hiding the icon because an image is shown).
+            </summary>
+        </member>
+        <member name="M:ReBook.Maui.Services.ApiService.CheckAccountActiveAsync">
+            <summary>
+            Kiểm tra tài khoản còn hoạt động không. Nếu bị khóa → tự động logout.
+            Gọi sau mỗi lần load trang chính hoặc khi app resume.
+            </summary>
+        </member>
+        <member name="T:ReBook.Maui.Services.CartItem">
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.Services.CartItem.Quantity">
+            <inheritdoc cref="F:ReBook.Maui.Services.CartItem._quantity"/>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.Email">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel._email"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.sendResetLinkCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.SendResetLinkCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.SendResetLinkCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.SendResetLinkAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.goBackToLoginCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.GoBackToLoginCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.GoBackToLoginCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.ForgotPasswordViewModel.GoBackToLoginAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Auth.LoginViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.Email">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.LoginViewModel._email"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.Password">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.LoginViewModel._password"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.IsPasswordHidden">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.LoginViewModel._isPasswordHidden"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.IsBusy">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.LoginViewModel._isBusy"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.IsAutoLoggingIn">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.LoginViewModel._isAutoLoggingIn"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.LoginViewModel.togglePasswordVisibilityCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.TogglePasswordVisibilityCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.TogglePasswordVisibilityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.LoginViewModel.TogglePasswordVisibility"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.LoginViewModel.toggleConfirmPasswordVisibilityCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.ToggleConfirmPasswordVisibilityCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.ToggleConfirmPasswordVisibilityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.LoginViewModel.ToggleConfirmPasswordVisibility"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.LoginViewModel.loginCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.LoginCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.LoginCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.LoginViewModel.LoginAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.LoginViewModel.goToRegisterCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.GoToRegisterCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.GoToRegisterCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.LoginViewModel.GoToRegisterAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.LoginViewModel.goToForgotPasswordCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.GoToForgotPasswordCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.LoginViewModel.GoToForgotPasswordCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.LoginViewModel.GoToForgotPasswordAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.Email">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._email"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.OtpChar1">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._otpChar1"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.OtpChar2">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._otpChar2"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.OtpChar3">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._otpChar3"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.OtpChar4">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._otpChar4"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.OtpChar5">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._otpChar5"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.OtpChar6">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._otpChar6"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.RemainingSeconds">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._remainingSeconds"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.CanResend">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._canResend"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.IsBusy">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel._isBusy"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.verifyOtpCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.VerifyOtpCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.VerifyOtpCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.VerifyOtpAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.resendOtpCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.ResendOtpCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.ResendOtpCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.ResendOtpAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.goBackToEmailInputCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.GoBackToEmailInputCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.GoBackToEmailInputCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.OtpVerificationViewModel.GoBackToEmailInputAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Auth.RegisterViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.FullName">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel._fullName"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.Email">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel._email"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.Password">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel._password"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.ConfirmPassword">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel._confirmPassword"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.IsPasswordHidden">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel._isPasswordHidden"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.IsConfirmPasswordHidden">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel._isConfirmPasswordHidden"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.IsBusy">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel._isBusy"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel.togglePasswordVisibilityCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.TogglePasswordVisibilityCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.TogglePasswordVisibilityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.RegisterViewModel.TogglePasswordVisibility"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel.toggleConfirmPasswordVisibilityCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.ToggleConfirmPasswordVisibilityCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.ToggleConfirmPasswordVisibilityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.RegisterViewModel.ToggleConfirmPasswordVisibility"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel.registerCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.RegisterCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.RegisterCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.RegisterViewModel.RegisterAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Auth.RegisterViewModel.goToLoginCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.GoToLoginCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Auth.RegisterViewModel.GoToLoginCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Auth.RegisterViewModel.GoToLoginAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.AddBookViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.Title">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._title"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.Author">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._author"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.CoverPriceText">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._coverPriceText"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.SellingPriceText">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._sellingPriceText"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.Description">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._description"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.PickupAddress">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._pickupAddress"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.Quantity">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._quantity"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.IsBusy">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._isBusy"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.SelectedCategory">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._selectedCategory"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.SelectedCondition">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._selectedCondition"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.ImageSourceCover">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._imageSourceCover"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.ImageSourceBack">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._imageSourceBack"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.ImageSourceInside">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._imageSourceInside"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.ImageCountText">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.AddBookViewModel._imageCountText"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.AddBookViewModel.selectImageCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.SelectImageCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.SelectImageCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.AddBookViewModel.SelectImageAsync(System.String)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.AddBookViewModel.publishBookCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.PublishBookCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.PublishBookCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.AddBookViewModel.PublishBookAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.AddBookViewModel.increaseQuantityCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.IncreaseQuantityCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.IncreaseQuantityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.AddBookViewModel.IncreaseQuantity"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.AddBookViewModel.decreaseQuantityCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.DecreaseQuantityCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.DecreaseQuantityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.AddBookViewModel.DecreaseQuantity"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.AddBookViewModel.saveDraftCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.SaveDraftCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.SaveDraftCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.AddBookViewModel.SaveDraft"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.AddBookViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.AddBookViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.AddBookViewModel.showHelpCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.ShowHelpCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.AddBookViewModel.ShowHelpCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.AddBookViewModel.ShowHelpAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.BookDetailViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.Book">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel._book"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.Images">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel._images"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.IsLoading">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel._isLoading"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.CurrentImageIndex">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel._currentImageIndex"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel.loadBookCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.LoadBookCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.LoadBookCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.BookDetailViewModel.LoadBook(System.Int32)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel.nextImageCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.NextImageCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.NextImageCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.BookDetailViewModel.NextImage"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel.previousImageCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.PreviousImageCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.PreviousImageCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.BookDetailViewModel.PreviousImage"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel.goToSellerShopCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.GoToSellerShopCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.GoToSellerShopCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.BookDetailViewModel.GoToSellerShop"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel.addToCartCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.AddToCartCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.AddToCartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.BookDetailViewModel.AddToCart"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel.callSellerCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.CallSellerCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.CallSellerCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.BookDetailViewModel.CallSeller"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.BookDetailViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.BookDetailViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.BookDetailViewModel.GoBack"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.CartViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.CartViewModel.HasItems">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.CartViewModel._hasItems"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.CartViewModel.increaseQuantityCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.CartViewModel.IncreaseQuantityCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.CartViewModel.IncreaseQuantityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.CartViewModel.IncreaseQuantity(ReBook.Maui.Services.CartItem)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.CartViewModel.decreaseQuantityCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.CartViewModel.DecreaseQuantityCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.CartViewModel.DecreaseQuantityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.CartViewModel.DecreaseQuantity(ReBook.Maui.Services.CartItem)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.CartViewModel.removeItemCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.CartViewModel.RemoveItemCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.CartViewModel.RemoveItemCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.CartViewModel.RemoveItem(ReBook.Maui.Services.CartItem)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.CartViewModel.checkoutCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.CartViewModel.CheckoutCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.CartViewModel.CheckoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.CartViewModel.CheckoutAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.EditProfileViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.Email">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.EditProfileViewModel._email"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.FullName">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.EditProfileViewModel._fullName"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.Phone">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.EditProfileViewModel._phone"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.Address">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.EditProfileViewModel._address"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.IsBusy">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.EditProfileViewModel._isBusy"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.EditProfileViewModel.saveCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.SaveCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.SaveCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.EditProfileViewModel.SaveAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.EditProfileViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.EditProfileViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.EditProfileViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.HomeViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.UserName">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.HomeViewModel._userName"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.Books">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.HomeViewModel._books"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.IsRefreshing">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.HomeViewModel._isRefreshing"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.IsLoading">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.HomeViewModel._isLoading"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.IsEmpty">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.HomeViewModel._isEmpty"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.IsNotEmpty">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.HomeViewModel._isNotEmpty"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.Categories">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.HomeViewModel._categories"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.SelectedCategory">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.HomeViewModel._selectedCategory"/>
+        </member>
+        <member name="M:ReBook.Maui.ViewModels.Main.HomeViewModel.OnSelectedCategoryChanged(ReBook.Shared.Category)">
+            <summary>Executes the logic for when <see cref="P:ReBook.Maui.ViewModels.Main.HomeViewModel.SelectedCategory"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:ReBook.Maui.ViewModels.Main.HomeViewModel.SelectedCategory"/> is changed.</remarks>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.HomeViewModel.loadDataCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.HomeViewModel.LoadDataCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.LoadDataCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.HomeViewModel.LoadDataAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.HomeViewModel.goToBookDetailCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.HomeViewModel.GoToBookDetailCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.GoToBookDetailCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.HomeViewModel.GoToBookDetailAsync(ReBook.Shared.Book)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.HomeViewModel.addToCartCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.HomeViewModel.AddToCartCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.HomeViewModel.AddToCartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.HomeViewModel.AddToCartAsync(ReBook.Shared.Book)"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.MainContainerViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.CurrentTabIndex">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MainContainerViewModel._currentTabIndex"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.IsChatVisible">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MainContainerViewModel._isChatVisible"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.ChatMessages">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MainContainerViewModel._chatMessages"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.ChatInput">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MainContainerViewModel._chatInput"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.IsChatSending">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MainContainerViewModel._isChatSending"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MainContainerViewModel.switchTabCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.SwitchTabCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.SwitchTabCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MainContainerViewModel.SwitchTab(System.String)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MainContainerViewModel.toggleChatCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.ToggleChatCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.ToggleChatCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MainContainerViewModel.ToggleChat"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MainContainerViewModel.sendChatCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.SendChatCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MainContainerViewModel.SendChatCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MainContainerViewModel.SendChat"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.MyOrdersViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.OrderGroups">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel._orderGroups"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.IsLoading">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel._isLoading"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.IsRefreshing">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel._isRefreshing"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.SelectedTabIndex">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel._selectedTabIndex"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.SelectedTabTitle">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel._selectedTabTitle"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.loadDataCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.LoadDataCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.LoadDataCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.LoadDataAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.switchTabCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.SwitchTabCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.SwitchTabCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.SwitchTab(System.String)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.markReceivedCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.MarkReceivedCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.MarkReceivedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.MarkReceivedAsync(ReBook.Maui.ViewModels.Main.OrderGroup)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.cancelOrderCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.CancelOrderCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.CancelOrderCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.CancelOrderAsync(ReBook.Maui.ViewModels.Main.OrderGroup)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MyOrdersViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.MySalesViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.OrderGroups">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MySalesViewModel._orderGroups"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.IsLoading">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MySalesViewModel._isLoading"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.IsRefreshing">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MySalesViewModel._isRefreshing"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.SelectedTabIndex">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MySalesViewModel._selectedTabIndex"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.SelectedTabTitle">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.MySalesViewModel._selectedTabTitle"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MySalesViewModel.loadDataCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.LoadDataCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.LoadDataCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MySalesViewModel.LoadDataAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MySalesViewModel.switchTabCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.SwitchTabCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.SwitchTabCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MySalesViewModel.SwitchTab(System.String)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MySalesViewModel.cancelOrderCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.CancelOrderCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.CancelOrderCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MySalesViewModel.CancelOrderAsync(ReBook.Maui.ViewModels.Main.OrderGroup)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.MySalesViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.MySalesViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.MySalesViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.PaymentViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.BuyerName">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._buyerName"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.Phone">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._phone"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.ShippingAddress">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._shippingAddress"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.ShippingFee">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._shippingFee"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.BooksTotal">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._booksTotal"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.TotalAmount">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._totalAmount"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.IsProcessing">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._isProcessing"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.PaymentSuccess">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._paymentSuccess"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.IsCodSelected">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._isCodSelected"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.IsBankTransferSelected">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._isBankTransferSelected"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.PaymentMethodLabel">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._paymentMethodLabel"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.OrderResultMessage">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.PaymentViewModel._orderResultMessage"/>
+        </member>
+        <member name="M:ReBook.Maui.ViewModels.Main.PaymentViewModel.OnShippingFeeChanged(System.Decimal)">
+            <summary>Executes the logic for when <see cref="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.ShippingFee"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.ShippingFee"/> is changed.</remarks>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.PaymentViewModel.placeOrderCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.PlaceOrderCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.PlaceOrderCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.PaymentViewModel.PlaceOrderAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.PaymentViewModel.goToHomeCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.GoToHomeCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.GoToHomeCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.PaymentViewModel.GoToHomeAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.PaymentViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.PaymentViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.PaymentViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.ProfileViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.CurrentUser">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._currentUser"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.SellingCount">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._sellingCount"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.BoughtCount">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._boughtCount"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.Rating">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._rating"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.TotalRevenue">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._totalRevenue"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.PlatformFee">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._platformFee"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.TotalSalesOrders">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._totalSalesOrders"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.CompletedSales">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._completedSales"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.ShippingSales">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._shippingSales"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.PendingSales">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._pendingSales"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.CancelledSales">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._cancelledSales"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.HasSalesData">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._hasSalesData"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.RecentSales">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._recentSales"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.IsLoading">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._isLoading"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.CompletedBarWidth">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._completedBarWidth"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.ShippingBarWidth">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._shippingBarWidth"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.PendingBarWidth">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._pendingBarWidth"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.CompletedPercent">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._completedPercent"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.ShippingPercent">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._shippingPercent"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.PendingPercent">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ProfileViewModel._pendingPercent"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.ProfileViewModel.loadDataCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.LoadDataCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.LoadDataCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.ProfileViewModel.LoadDataAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.ProfileViewModel.goToEditProfileCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToEditProfileCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToEditProfileCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToEditProfileAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.ProfileViewModel.goToMyOrdersCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToMyOrdersCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToMyOrdersCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToMyOrdersAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.ProfileViewModel.goToMySalesCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToMySalesCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToMySalesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.ProfileViewModel.GoToMySalesAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.ProfileViewModel.logoutCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.LogoutCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ProfileViewModel.LogoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.ProfileViewModel.LogoutAsync"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.ReviewViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.SellerId">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ReviewViewModel._sellerId"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.SellerName">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ReviewViewModel._sellerName"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.OrderId">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ReviewViewModel._orderId"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.Rating">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ReviewViewModel._rating"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.Comment">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ReviewViewModel._comment"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.IsSubmitting">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ReviewViewModel._isSubmitting"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.IsSubmitted">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ReviewViewModel._isSubmitted"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.TempRatingText">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.ReviewViewModel._tempRatingText"/>
+        </member>
+        <member name="M:ReBook.Maui.ViewModels.Main.ReviewViewModel.OnRatingChanged(System.Int32)">
+            <summary>Executes the logic for when <see cref="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.Rating"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.Rating"/> is changed.</remarks>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.ReviewViewModel.submitReviewCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.SubmitReviewCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.SubmitReviewCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.ReviewViewModel.SubmitReviewAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.ReviewViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.ReviewViewModel.GoBack"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.ReviewViewModel.goToOrdersCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.GoToOrdersCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.ReviewViewModel.GoToOrdersCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.ReviewViewModel.GoToOrders"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.SearchViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.SearchText">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SearchViewModel._searchText"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.SearchResults">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SearchViewModel._searchResults"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.IsSearching">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SearchViewModel._isSearching"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.HasResults">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SearchViewModel._hasResults"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.HasSearched">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SearchViewModel._hasSearched"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.SearchViewModel.searchCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.SearchViewModel.SearchCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.SearchCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.SearchViewModel.SearchAsync"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.SearchViewModel.goToBookDetailCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.SearchViewModel.GoToBookDetailCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.GoToBookDetailCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.SearchViewModel.GoToBookDetailAsync(ReBook.Shared.Book)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.SearchViewModel.addToCartCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.SearchViewModel.AddToCartCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.AddToCartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.SearchViewModel.AddToCartAsync(ReBook.Shared.Book)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.SearchViewModel.clearSearchCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.SearchViewModel.ClearSearchCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SearchViewModel.ClearSearchCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.SearchViewModel.ClearSearch"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.ViewModels.Main.SellerShopViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SellerShopViewModel.Seller">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SellerShopViewModel._seller"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SellerShopViewModel.Books">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SellerShopViewModel._books"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SellerShopViewModel.IsLoading">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SellerShopViewModel._isLoading"/>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SellerShopViewModel.SellerId">
+            <inheritdoc cref="F:ReBook.Maui.ViewModels.Main.SellerShopViewModel._sellerId"/>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.SellerShopViewModel.goToBookDetailCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.SellerShopViewModel.GoToBookDetailCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SellerShopViewModel.GoToBookDetailCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.SellerShopViewModel.GoToBookDetail(ReBook.Shared.Book)"/>.</summary>
+        </member>
+        <member name="F:ReBook.Maui.ViewModels.Main.SellerShopViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:ReBook.Maui.ViewModels.Main.SellerShopViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:ReBook.Maui.ViewModels.Main.SellerShopViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:ReBook.Maui.ViewModels.Main.SellerShopViewModel.GoBack"/>.</summary>
+        </member>
+        <member name="T:ReBook.Maui.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Button.TextColorTo(Microsoft.Maui.Controls.Button,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_DatePicker.TextColorTo(Microsoft.Maui.Controls.DatePicker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Editor.TextColorTo(Microsoft.Maui.Controls.Editor,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Entry.TextColorTo(Microsoft.Maui.Controls.Entry,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_InputView.TextColorTo(Microsoft.Maui.Controls.InputView,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Label.TextColorTo(Microsoft.Maui.Controls.Label,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Picker.TextColorTo(Microsoft.Maui.Controls.Picker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_RadioButton.TextColorTo(Microsoft.Maui.Controls.RadioButton,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_SearchBar.TextColorTo(Microsoft.Maui.Controls.SearchBar,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_TimePicker.TextColorTo(Microsoft.Maui.Controls.TimePicker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Quantity">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Quantity" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Email">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Email" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Password">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Password" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsPasswordHidden">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsPasswordHidden" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsAutoLoggingIn">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsAutoLoggingIn" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OtpChar1">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OtpChar1" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OtpChar2">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OtpChar2" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OtpChar3">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OtpChar3" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OtpChar4">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OtpChar4" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OtpChar5">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OtpChar5" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OtpChar6">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OtpChar6" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RemainingSeconds">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RemainingSeconds" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CanResend">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CanResend" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.FullName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "FullName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConfirmPassword">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConfirmPassword" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsConfirmPasswordHidden">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsConfirmPasswordHidden" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Author">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Author" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CoverPriceText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CoverPriceText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SellingPriceText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SellingPriceText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Description">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Description" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PickupAddress">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PickupAddress" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedCategory">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedCategory" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedCondition">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedCondition" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ImageSourceCover">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ImageSourceCover" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ImageSourceBack">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ImageSourceBack" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ImageSourceInside">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ImageSourceInside" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ImageCountText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ImageCountText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Book">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Book" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsAvailable">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsAvailable" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Images">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Images" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsLoading">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsLoading" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentImageIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentImageIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasItems">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasItems" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsEmpty">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsEmpty" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Phone">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Phone" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Address">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Address" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UserName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UserName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Books">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Books" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsRefreshing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsRefreshing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsNotEmpty">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsNotEmpty" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Categories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Categories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentTabIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentTabIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsHomeSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsHomeSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsSearchSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsSearchSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsSellSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsSellSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsCartSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsCartSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsProfileSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsProfileSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsChatVisible">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsChatVisible" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ChatMessages">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ChatMessages" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ChatInput">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ChatInput" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsChatSending">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsChatSending" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OrderGroups">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OrderGroups" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedTabIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedTabIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedTabTitle">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedTabTitle" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.BuyerName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "BuyerName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShippingAddress">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShippingAddress" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShippingFee">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShippingFee" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.BooksTotal">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "BooksTotal" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalAmount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalAmount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsProcessing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsProcessing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PaymentSuccess">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PaymentSuccess" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsCodSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsCodSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsBankTransferSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsBankTransferSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PaymentMethodLabel">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PaymentMethodLabel" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OrderResultMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OrderResultMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentUser">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentUser" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SellingCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SellingCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.BoughtCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "BoughtCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Rating">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Rating" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.DisplayRating">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "DisplayRating" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasAvatar">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasAvatar" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalRevenue">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalRevenue" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PlatformFee">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PlatformFee" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalSalesOrders">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalSalesOrders" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CompletedSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CompletedSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShippingSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShippingSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PendingSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PendingSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CancelledSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CancelledSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasSalesData">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasSalesData" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RecentSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RecentSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CompletedBarWidth">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CompletedBarWidth" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShippingBarWidth">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShippingBarWidth" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PendingBarWidth">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PendingBarWidth" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CompletedPercent">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CompletedPercent" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ShippingPercent">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ShippingPercent" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PendingPercent">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PendingPercent" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SellerId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SellerId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SellerName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SellerName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OrderId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OrderId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Comment">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Comment" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsSubmitting">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsSubmitting" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsSubmitted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsSubmitted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TempRatingText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TempRatingText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SearchResults">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SearchResults" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsSearching">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsSearching" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasResults">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasResults" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasSearched">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasSearched" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Seller">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Seller" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Quantity">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Quantity" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Email">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Email" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Password">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Password" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsPasswordHidden">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsPasswordHidden" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsAutoLoggingIn">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsAutoLoggingIn" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OtpChar1">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OtpChar1" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OtpChar2">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OtpChar2" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OtpChar3">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OtpChar3" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OtpChar4">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OtpChar4" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OtpChar5">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OtpChar5" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OtpChar6">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OtpChar6" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RemainingSeconds">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RemainingSeconds" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CanResend">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CanResend" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.FullName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "FullName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConfirmPassword">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConfirmPassword" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsConfirmPasswordHidden">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsConfirmPasswordHidden" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Author">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Author" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CoverPriceText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CoverPriceText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SellingPriceText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SellingPriceText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Description">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Description" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PickupAddress">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PickupAddress" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedCategory">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedCategory" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedCondition">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedCondition" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ImageSourceCover">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ImageSourceCover" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ImageSourceBack">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ImageSourceBack" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ImageSourceInside">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ImageSourceInside" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ImageCountText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ImageCountText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Book">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Book" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsAvailable">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsAvailable" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Images">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Images" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsLoading">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsLoading" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentImageIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentImageIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasItems">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasItems" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsEmpty">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsEmpty" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Phone">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Phone" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Address">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Address" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UserName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UserName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Books">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Books" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsRefreshing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsRefreshing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsNotEmpty">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsNotEmpty" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Categories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Categories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentTabIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentTabIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsHomeSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsHomeSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsSearchSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsSearchSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsSellSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsSellSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsCartSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsCartSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsProfileSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsProfileSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsChatVisible">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsChatVisible" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ChatMessages">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ChatMessages" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ChatInput">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ChatInput" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsChatSending">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsChatSending" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OrderGroups">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OrderGroups" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedTabIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedTabIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedTabTitle">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedTabTitle" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.BuyerName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "BuyerName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShippingAddress">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShippingAddress" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShippingFee">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShippingFee" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.BooksTotal">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "BooksTotal" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalAmount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalAmount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsProcessing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsProcessing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PaymentSuccess">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PaymentSuccess" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsCodSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsCodSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsBankTransferSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsBankTransferSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PaymentMethodLabel">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PaymentMethodLabel" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OrderResultMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OrderResultMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentUser">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentUser" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SellingCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SellingCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.BoughtCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "BoughtCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Rating">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Rating" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.DisplayRating">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "DisplayRating" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasAvatar">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasAvatar" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalRevenue">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalRevenue" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PlatformFee">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PlatformFee" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalSalesOrders">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalSalesOrders" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CompletedSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CompletedSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShippingSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShippingSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PendingSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PendingSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CancelledSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CancelledSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasSalesData">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasSalesData" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RecentSales">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RecentSales" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CompletedBarWidth">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CompletedBarWidth" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShippingBarWidth">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShippingBarWidth" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PendingBarWidth">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PendingBarWidth" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CompletedPercent">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CompletedPercent" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ShippingPercent">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ShippingPercent" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PendingPercent">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PendingPercent" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SellerId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SellerId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SellerName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SellerName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OrderId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OrderId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Comment">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Comment" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsSubmitting">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsSubmitting" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsSubmitted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsSubmitted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TempRatingText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TempRatingText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SearchResults">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SearchResults" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsSearching">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsSearching" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasResults">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasResults" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasSearched">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasSearched" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Seller">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Seller" generated properties.</summary>
+        </member>
+    </members>
+</doc>

@@ -2750,3 +2750,4 @@ D:\Code\job\ReBook\src\ReBook.Maui\bin\Debug\net10.0-android\Microsoft.Maui.Cont
 D:\Code\job\ReBook\src\ReBook.Maui\bin\Debug\net10.0-android\Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll
 D:\Code\job\ReBook\src\ReBook.Maui\bin\Debug\net10.0-android\Microsoft.VisualStudio.DesignTools.TapContract.dll
 D:\Code\job\ReBook\src\ReBook.Maui\bin\Debug\net10.0-android\Microsoft.VisualStudio.DesignTools.XamlTapContract.dll
+D:\Code\job\ReBook\src\ReBook.Maui\obj\Debug\net10.0-android\ReBook.Maui.sourcelink.json

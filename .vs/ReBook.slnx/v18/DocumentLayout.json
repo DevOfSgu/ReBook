@@ -60,10 +60,9 @@
               "RelativeDocumentMoniker": "src\\ReBook.Api\\appsettings.json",
               "ToolTip": "D:\\Code\\job\\ReBook\\src\\ReBook.Api\\appsettings.json",
               "RelativeToolTip": "src\\ReBook.Api\\appsettings.json",
-              "ViewState": "AgIAABkAAAAAAAAAAAAzwBoAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAABoAAAAAAAAAAAAAABoAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-07-04T06:16:16.812Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-04T06:16:16.812Z"
             },
             {
               "$type": "Document",
@@ -75,8 +74,7 @@
               "RelativeToolTip": "src\\ReBook.Maui\\Views\\Main\\MainContainerPage.xaml",
               "ViewState": "AgIAAFcBAAAAAAAAAAAswFcBAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-07-04T03:09:02.398Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-04T03:09:02.398Z"
             },
             {
               "$type": "Document",
@@ -88,8 +86,7 @@
               "RelativeToolTip": "src\\ReBook.Api\\Controllers\\ChatbotController.cs",
               "ViewState": "AgIAACEAAAAAAAAAAADwvysAAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-03T10:47:51.337Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-03T10:47:51.337Z"
             },
             {
               "$type": "Document",

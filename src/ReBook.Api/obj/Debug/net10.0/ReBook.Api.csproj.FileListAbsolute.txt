@@ -195,3 +195,4 @@ D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\refint\ReBook.Api.dll
 D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\ReBook.Api.pdb
 D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\ReBook.Api.genruntimeconfig.cache
 D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\ref\ReBook.Api.dll
+D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\ReBook.Api.sourcelink.json

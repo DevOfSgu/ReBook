@@ -1,0 +1,24 @@
+<api>
+  <jcw-types>
+    <type name="MainActivity" package="crc6402b5b9d85db25320" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiAppCompatActivity" partial_assembly_qualified_name="ReBook.Maui.MainActivity, ReBook.Maui">
+      <constructors>
+        <constructor name="MainActivity" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+        <constructor name="MainActivity" method="n_.ctor:(I)V:" jni_signature="(I)V" managed_parameters="System.Int32, System.Private.CoreLib" params="int p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+      <methods>
+        <method name="onCreate" method="n_onCreate:(Landroid/os/Bundle;)V:GetOnCreate_Landroid_os_Bundle_Handler" jni_signature="(Landroid/os/Bundle;)V" params="android.os.Bundle p0" retval="void" super_call="p0" activate_call="p0" />
+      </methods>
+    </type>
+    <type name="WebAuthenticationCallbackActivity" package="crc6402b5b9d85db25320" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6468b6408a11370c2f.WebAuthenticatorCallbackActivity" partial_assembly_qualified_name="ReBook.Maui.WebAuthenticationCallbackActivity, ReBook.Maui">
+      <constructors>
+        <constructor name="WebAuthenticationCallbackActivity" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+    </type>
+    <type name="MainApplication" package="crc6402b5b9d85db25320" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiApplication" is_application="True" partial_assembly_qualified_name="ReBook.Maui.MainApplication, ReBook.Maui" application_constructor="MainApplication" />
+  </jcw-types>
+  <acw-types partial-assembly-name="ReBook.Maui" module-name="ReBook.Maui.dll">
+    <type assembly-qualified-name="ReBook.Maui.MainActivity, ReBook.Maui, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="rebook.maui.MainActivity" java-key="crc6402b5b9d85db25320.MainActivity" managed-key="ReBook.Maui.MainActivity" partial-assembly-qualified-name="ReBook.Maui.MainActivity, ReBook.Maui" />
+    <type assembly-qualified-name="ReBook.Maui.WebAuthenticationCallbackActivity, ReBook.Maui, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="rebook.maui.WebAuthenticationCallbackActivity" java-key="crc6402b5b9d85db25320.WebAuthenticationCallbackActivity" managed-key="ReBook.Maui.WebAuthenticationCallbackActivity" partial-assembly-qualified-name="ReBook.Maui.WebAuthenticationCallbackActivity, ReBook.Maui" />
+    <type assembly-qualified-name="ReBook.Maui.MainApplication, ReBook.Maui, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="rebook.maui.MainApplication" java-key="crc6402b5b9d85db25320.MainApplication" managed-key="ReBook.Maui.MainApplication" partial-assembly-qualified-name="ReBook.Maui.MainApplication, ReBook.Maui" />
+  </acw-types>
+</api>

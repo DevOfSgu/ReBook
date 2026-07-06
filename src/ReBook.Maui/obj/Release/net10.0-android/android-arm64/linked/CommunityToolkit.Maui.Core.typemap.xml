@@ -1,0 +1,9 @@
+<api type="release" assembly-name="CommunityToolkit.Maui.Core" mvid="9e653d3816ae45da94a0877a82ceeef2">
+  <module assembly-name="CommunityToolkit.Maui.Core" mvid="9e653d3816ae45da94a0877a82ceeef2" mvid-bytes="OD1lnq4W2kWUoId6gs7u8g==">
+    <types-scratch>
+      <entry key="crc64159f3caeb1269279/MauiDrawingView" java-name="crc64159f3caeb1269279/MauiDrawingView" managed-type-name="CommunityToolkit.Maui.Core.Views.MauiDrawingView" token="33554455" />
+      <entry key="crc64159f3caeb1269279/MauiSemanticOrderView" java-name="crc64159f3caeb1269279/MauiSemanticOrderView" managed-type-name="CommunityToolkit.Maui.Core.Views.MauiSemanticOrderView" token="33554461" />
+      <entry key="crc6436e425876cb621d9/FragmentLifecycleManager" java-name="crc6436e425876cb621d9/FragmentLifecycleManager" managed-type-name="CommunityToolkit.Maui.Core.Services.FragmentLifecycleManager" token="33554463" />
+    </types-scratch>
+  </module>
+</api>

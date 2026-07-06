@@ -1,0 +1,12 @@
+D:\Code\job\ReBook\src\ReBook.Shared\bin\Release\net10.0\ReBook.Shared.deps.json
+D:\Code\job\ReBook\src\ReBook.Shared\bin\Release\net10.0\ReBook.Shared.dll
+D:\Code\job\ReBook\src\ReBook.Shared\bin\Release\net10.0\ReBook.Shared.pdb
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\ReBook.Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\ReBook.Shared.AssemblyInfoInputs.cache
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\ReBook.Shared.AssemblyInfo.cs
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\ReBook.Shared.csproj.CoreCompileInputs.cache
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\ReBook.Shared.sourcelink.json
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\ReBook.Shared.dll
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\refint\ReBook.Shared.dll
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\ReBook.Shared.pdb
+D:\Code\job\ReBook\src\ReBook.Shared\obj\Release\net10.0\ref\ReBook.Shared.dll
