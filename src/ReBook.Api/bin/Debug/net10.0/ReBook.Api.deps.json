@@ -13,6 +13,7 @@
           "Microsoft.EntityFrameworkCore.Design": "10.0.9",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.9",
           "Microsoft.EntityFrameworkCore.Sqlite": "10.0.9",
+          "ReBook.Admin": "1.0.0",
           "ReBook.Shared": "1.0.0",
           "Swashbuckle.AspNetCore": "6.6.2",
           "System.IdentityModel.Tokens.Jwt": "8.19.1"
@@ -1046,6 +1047,17 @@
           }
         }
       },
+      "ReBook.Admin/1.0.0": {
+        "dependencies": {
+          "ReBook.Shared": "1.0.0"
+        },
+        "runtime": {
+          "ReBook.Admin.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "ReBook.Shared/1.0.0": {
         "runtime": {
           "ReBook.Shared.dll": {
@@ -1481,6 +1493,11 @@
       "sha512": "sha512-o94k2RKuAce3GeDMlUvIXlhVa1kWpJw95E6C9LwW0KlG0nj5+SgCiIxJ2Eroqb9sLtG1mEMbFttZIBZ13EJPvQ==",
       "path": "system.security.cryptography.protecteddata/9.0.4",
       "hashPath": "system.security.cryptography.protecteddata.9.0.4.nupkg.sha512"
+    },
+    "ReBook.Admin/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     },
     "ReBook.Shared/1.0.0": {
       "type": "project",

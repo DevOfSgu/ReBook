@@ -19,6 +19,18 @@ builder.Services.AddHttpClient();
 builder.Services.AddMemoryCache();
 builder.Services.AddScoped<ReBook.Api.Services.EmailService>();
 
+// Đăng ký dịch vụ Blazor Server cho Admin
+builder.Services.AddRazorComponents()
+    .AddInteractiveServerComponents();
+
+builder.Services.AddSingleton<ReBook.Admin.Services.ApiService>(sp =>
+{
+    var factory = sp.GetRequiredService<IHttpClientFactory>();
+    var http = factory.CreateClient();
+    http.BaseAddress = new Uri("http://localhost:5043/");
+    return new ReBook.Admin.Services.ApiService(http);
+});
+
 // 3. Đăng ký OpenAPI & Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -106,7 +118,12 @@ app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseAntiforgery();
 
 app.MapControllers();
+
+app.MapStaticAssets();
+app.MapRazorComponents<ReBook.Admin.Components.App>()
+    .AddInteractiveServerRenderMode();
 
 app.Run();

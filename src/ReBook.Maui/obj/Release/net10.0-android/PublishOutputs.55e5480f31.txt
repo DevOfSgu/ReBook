@@ -1,3 +1,4 @@
+D:\Code\job\ReBook\src\ReBook.Maui\bin\Release\net10.0-android\publish\com.companyname.rebook.maui-Signed.aab
+D:\Code\job\ReBook\src\ReBook.Maui\bin\Release\net10.0-android\publish\com.companyname.rebook.maui.aab
 D:\Code\job\ReBook\src\ReBook.Maui\bin\Release\net10.0-android\publish\com.companyname.rebook.maui-Signed.apk
-D:\Code\job\ReBook\src\ReBook.Maui\bin\Release\net10.0-android\publish\com.companyname.rebook.maui.apk
 D:\Code\job\ReBook\src\ReBook.Maui\bin\Release\net10.0-android\publish\_Microsoft.Android.Resource.Designer.dll

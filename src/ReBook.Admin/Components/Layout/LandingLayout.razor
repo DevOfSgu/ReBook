@@ -11,18 +11,20 @@
             </a>
 
             <!-- Nav Links -->
-            <nav class="d-none d-md-flex gap-4 fw-semibold" style="font-size: 0.95rem;">
-                <a href="/" class="text-dark text-decoration-none border-bottom border-2 border-primary pb-1" style="color: var(--primary-color) !important;">Trang chủ</a>
-                <a href="#" class="text-muted text-decoration-none hover-primary">Về chúng tôi</a>
-                <a href="#recent-books" class="text-muted text-decoration-none hover-primary">Sách mới</a>
-                <a href="#app-section" class="text-muted text-decoration-none hover-primary">Tải ứng dụng</a>
+            <nav class="d-flex gap-4 fw-semibold" style="font-size: 0.95rem;">
+                <button class="btn btn-rb-primary btn-sm rounded-pill px-4 py-2" @onclick="ShowDownloadModal">
+                    <span class="material-symbols-outlined fs-5 align-middle me-1">download</span>
+                    Tải ứng dụng
+                </button>
             </nav>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="flex-grow-1">
-        @Body
+        <CascadingValue Value="this">
+            @Body
+        </CascadingValue>
     </main>
 
     <!-- Footer -->
@@ -66,8 +68,81 @@
     </footer>
 </div>
 
+@if (IsModalVisible)
+{
+    <div class="rb-modal-backdrop" @onclick="CloseDownloadModal">
+        <div class="rb-modal-content" @onclick:stopPropagation>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold m-0" style="color: var(--primary-color);">Tải ứng dụng ReBook</h5>
+                <button class="btn-close" @onclick="CloseDownloadModal" style="box-shadow: none;"></button>
+            </div>
+            
+            <div class="text-center py-3">
+                <div class="mb-4">
+                    <span class="material-symbols-outlined text-success" style="font-size: 4rem;">android</span>
+                </div>
+                <p class="text-muted mb-4">Quét mã QR hoặc nhấn vào nút bên dưới để tải trực tiếp file cài đặt APK cho điện thoại Android của bạn.</p>
+                
+                <div class="d-inline-block p-3 bg-white border rounded-3 mb-4">
+                    <div style="width: 150px; height: 150px; background: repeating-conic-gradient(from 0deg, #333 0 25%, #fff 0 50%) 0 0/15px 15px; filter: contrast(100); opacity: 0.85; border-radius: 4px;"></div>
+                    <div class="small text-muted mt-2">Quét để tải nhanh</div>
+                </div>
+                
+                <div>
+                    <a href="/rebook.apk" download class="btn btn-rb-primary w-100 py-3 rounded-pill fw-bold d-inline-flex align-items-center justify-content-center gap-2 shadow">
+                        <span class="material-symbols-outlined">download</span>
+                        Tải về file APK (38.5 MB)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 <style>
     .hover-primary:hover {
         color: var(--primary-color) !important;
     }
+    .rb-modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1050;
+        backdrop-filter: blur(4px);
+    }
+    .rb-modal-content {
+        background-color: white;
+        border-radius: 16px;
+        padding: 2rem;
+        width: 90%;
+        max-width: 440px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        animation: fadeIn 0.3s ease-out;
+    }
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
 </style>
+
+@code {
+    private bool IsModalVisible { get; set; } = false;
+
+    public void ShowDownloadModal()
+    {
+        IsModalVisible = true;
+        StateHasChanged();
+    }
+
+    public void CloseDownloadModal()
+    {
+        IsModalVisible = false;
+        StateHasChanged();
+    }
+}

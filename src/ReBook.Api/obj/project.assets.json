@@ -1395,6 +1395,22 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
+      "ReBook.Admin/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "ReBook.Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/ReBook.Admin.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ReBook.Admin.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      },
       "ReBook.Shared/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -4043,6 +4059,11 @@
         "useSharedDesignerContext.txt"
       ]
     },
+    "ReBook.Admin/1.0.0": {
+      "type": "project",
+      "path": "../ReBook.Admin/ReBook.Admin.csproj",
+      "msbuildProject": "../ReBook.Admin/ReBook.Admin.csproj"
+    },
     "ReBook.Shared/1.0.0": {
       "type": "project",
       "path": "../ReBook.Shared/ReBook.Shared.csproj",
@@ -4056,6 +4077,7 @@
       "Microsoft.EntityFrameworkCore.Design >= 10.0.9",
       "Microsoft.EntityFrameworkCore.SqlServer >= 10.0.9",
       "Microsoft.EntityFrameworkCore.Sqlite >= 10.0.9",
+      "ReBook.Admin >= 1.0.0",
       "ReBook.Shared >= 1.0.0",
       "Swashbuckle.AspNetCore >= 6.6.2",
       "System.IdentityModel.Tokens.Jwt >= 8.19.1"
@@ -4095,6 +4117,9 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
+            "D:\\Code\\job\\ReBook\\src\\ReBook.Admin\\ReBook.Admin.csproj": {
+              "projectPath": "D:\\Code\\job\\ReBook\\src\\ReBook.Admin\\ReBook.Admin.csproj"
+            },
             "D:\\Code\\job\\ReBook\\src\\ReBook.Shared\\ReBook.Shared.csproj": {
               "projectPath": "D:\\Code\\job\\ReBook\\src\\ReBook.Shared\\ReBook.Shared.csproj"
             }

@@ -21,11 +21,11 @@ public class ChatbotController : ControllerBase
     [HttpPost("chat")]
     public async Task<IActionResult> Chat([FromBody] ChatRequest request)
     {
-        var apiKey = _configuration["Gemini:ApiKey"];
-        var model = _configuration["Gemini:Model"] ?? "gemini-1.5-flash";
+        var apiKey = _configuration["Groq:ApiKey"];
+        var model = _configuration["Groq:Model"] ?? "llama3-70b-8192";
 
         // Fallback chuyên nghiệp khi API key chưa được cấu hình
-        if (string.IsNullOrEmpty(apiKey) || apiKey == "AQ.Ab8RN6Jkh4B1umzdaTc1mfBW8WQGQsDuhz9V8RqpwUcm7MtSJwE")
+        if (string.IsNullOrEmpty(apiKey))
         {
             var fallbackReply = "Xin chào! Tôi là trợ lý ảo của ReBook. Tôi có thể hỗ trợ gì cho bạn !: \n" +
                                 "- Phí ship đồng giá: 20.000đ.\n" +
@@ -37,7 +37,8 @@ public class ChatbotController : ControllerBase
         try
         {
             var client = _httpClientFactory.CreateClient();
-            var url = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={apiKey}";
+            var url = "https://api.groq.com/openai/v1/chat/completions";
+            client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
 
             // Định dạng system instruction hướng dẫn hành vi chatbot hỗ trợ ReBook
             var systemPrompt = "Bạn là trợ lý ảo hỗ trợ khách hàng của ReBook - nền tảng thanh lý sách cũ C2C (User-to-User).\n" +
@@ -49,36 +50,35 @@ public class ChatbotController : ControllerBase
                                "5. Giao dịch trực tiếp: Người mua liên hệ với người bán bằng cách click nút Gọi điện trực tiếp trên trang chi tiết sách.\n" +
                                "Hãy trả lời bằng Tiếng Việt và tự nhiên.";
 
-            // Xây dựng payload gọi Gemini API
-            var contents = new List<object>();
+            // Xây dựng payload gọi Groq API
+            var messages = new List<object>();
+
+            messages.Add(new { role = "system", content = systemPrompt });
 
             // Thêm các tin nhắn lịch sử (nếu có)
             if (request.History != null)
             {
                 foreach (var msg in request.History)
                 {
-                    contents.Add(new
+                    messages.Add(new
                     {
-                        role = msg.Role, // "user" hoặc "model"
-                        parts = new[] { new { text = msg.Parts } }
+                        role = msg.Role == "model" ? "assistant" : "user",
+                        content = msg.Parts
                     });
                 }
             }
 
             // Thêm tin nhắn mới nhất của user
-            contents.Add(new
+            messages.Add(new
             {
                 role = "user",
-                parts = new[] { new { text = request.Message } }
+                content = request.Message
             });
 
             var payload = new
             {
-                contents = contents,
-                systemInstruction = new
-                {
-                    parts = new[] { new { text = systemPrompt } }
-                }
+                model = model,
+                messages = messages
             };
 
             var response = await client.PostAsJsonAsync(url, payload);
@@ -86,7 +86,7 @@ public class ChatbotController : ControllerBase
             if (!response.IsSuccessStatusCode)
             {
                 var errContent = await response.Content.ReadAsStringAsync();
-                System.Diagnostics.Debug.WriteLine($"[ChatbotController] Gemini API error: {errContent}");
+                System.Diagnostics.Debug.WriteLine($"[ChatbotController] Groq API error: {errContent}");
                 
                 string fallbackReply;
                 if (response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
@@ -107,16 +107,14 @@ public class ChatbotController : ControllerBase
 
             var jsonResult = await response.Content.ReadFromJsonAsync<JsonElement>();
             
-            // Trích xuất văn bản trả về từ cấu trúc json của Gemini
-            // Cấu trúc response Gemini: candidates[0].content.parts[0].text
+            // Trích xuất văn bản trả về từ cấu trúc json của Groq
             string reply = "";
             try
             {
                 reply = jsonResult
-                    .GetProperty("candidates")[0]
+                    .GetProperty("choices")[0]
+                    .GetProperty("message")
                     .GetProperty("content")
-                    .GetProperty("parts")[0]
-                    .GetProperty("text")
                     .GetString() ?? "";
             }
             catch
@@ -124,11 +122,14 @@ public class ChatbotController : ControllerBase
                 reply = "Xin lỗi, tôi không thể xử lý câu trả lời từ hệ thống AI lúc này.";
             }
 
+            // Loại bỏ các ký tự Markdown (như dấu **) để hiển thị đẹp hơn trên app Mobile
+            reply = reply.Replace("**", "");
+
             return Ok(new ChatResponse { Reply = reply });
         }
         catch (Exception ex)
         {
-            return StatusCode(500, new { Message = "Lỗi hệ thống khi gọi Gemini chatbot", Error = ex.Message });
+            return StatusCode(500, new { Message = "Lỗi hệ thống khi gọi Groq chatbot", Error = ex.Message });
         }
     }
 }

@@ -196,3 +196,10 @@ D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\ReBook.Api.pdb
 D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\ReBook.Api.genruntimeconfig.cache
 D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\ref\ReBook.Api.dll
 D:\Code\job\ReBook\src\ReBook.Api\obj\Debug\net10.0\ReBook.Api.sourcelink.json
+D:\Code\job\ReBook\src\ReBook.Api\bin\Debug\net10.0\ReBook.Admin.deps.json
+D:\Code\job\ReBook\src\ReBook.Api\bin\Debug\net10.0\ReBook.Admin.runtimeconfig.json
+D:\Code\job\ReBook\src\ReBook.Api\bin\Debug\net10.0\ReBook.Admin.staticwebassets.runtime.json
+D:\Code\job\ReBook\src\ReBook.Api\bin\Debug\net10.0\ReBook.Admin.staticwebassets.endpoints.json
+D:\Code\job\ReBook\src\ReBook.Api\bin\Debug\net10.0\ReBook.Admin.exe
+D:\Code\job\ReBook\src\ReBook.Api\bin\Debug\net10.0\ReBook.Admin.dll
+D:\Code\job\ReBook\src\ReBook.Api\bin\Debug\net10.0\ReBook.Admin.pdb
