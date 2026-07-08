@@ -36,7 +36,7 @@ public static class MauiProgram
 		// Tích hợp ApiService trỏ về ngrok backend
 		builder.Services.AddSingleton(sp => 
 		{
-			var client = new HttpClient { BaseAddress = new Uri("https://nonstereotyped-biometrical-amir.ngrok-free.dev") };
+			var client = new HttpClient { BaseAddress = new Uri("https://rearrange-broadness-various.ngrok-free.dev") };
 			client.DefaultRequestHeaders.Add("ngrok-skip-browser-warning", "true");
 			return client;
 		});

@@ -153,10 +153,16 @@ public class ApiService
             var response = await _http.PutAsJsonAsync("api/auth/profile", updatedUser);
             if (response.IsSuccessStatusCode)
             {
-                var user = await response.Content.ReadFromJsonAsync<User>();
-                if (user != null)
+                // API trả về { "message": "...", "user": { ... } }
+                // nên cần parse nested JSON thay vì deserialize trực tiếp thành User
+                var result = await response.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>();
+                if (result.TryGetProperty("user", out var userElement))
                 {
-                    CurrentUser = user;
+                    var user = System.Text.Json.JsonSerializer.Deserialize<User>(userElement.GetRawText(), new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                    if (user != null)
+                    {
+                        CurrentUser = user;
+                    }
                 }
                 return (true, string.Empty);
             }

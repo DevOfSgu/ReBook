@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReBook.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d3e097a2ee364e3d09d89523fcb9b8dcc2a62172")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13eb7348e40e2ce1208ba1e9689628bd7dd511a2")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReBook.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReBook.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
