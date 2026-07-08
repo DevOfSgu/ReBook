@@ -1,5 +1,5 @@
-<api type="release" assembly-name="ReBook.Maui" mvid="8bd9094107e74c49a39b4fb902f4061c">
-  <module assembly-name="ReBook.Maui" mvid="8bd9094107e74c49a39b4fb902f4061c" mvid-bytes="QQnZi+cHSUyjm0+5AvQGHA==">
+<api type="release" assembly-name="ReBook.Maui" mvid="47ea01d2dc96424e8a12a7f33585162b">
+  <module assembly-name="ReBook.Maui" mvid="47ea01d2dc96424e8a12a7f33585162b" mvid-bytes="0gHqR5bcTkKKEqfzNYUWKw==">
     <types-scratch>
       <entry key="crc6402b5b9d85db25320/MainActivity" java-name="crc6402b5b9d85db25320/MainActivity" managed-type-name="ReBook.Maui.MainActivity" token="33554454" />
       <entry key="crc6402b5b9d85db25320/WebAuthenticationCallbackActivity" java-name="crc6402b5b9d85db25320/WebAuthenticationCallbackActivity" managed-type-name="ReBook.Maui.WebAuthenticationCallbackActivity" token="33554455" />

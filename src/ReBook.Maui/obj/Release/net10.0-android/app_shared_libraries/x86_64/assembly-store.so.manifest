@@ -1,5 +1,5 @@
 0x1109b0e4d99e61f di:5 mi:5 do:73301 ds:3625 ddo:0 dds:0 cdo:0 cds:0 System.ComponentModel.Annotations.dll
-0x3885fc25e5dd858 di:131 mi:131 do:6209762 ds:11041 ddo:0 dds:0 cdo:0 cds:0 ReBook.Shared.dll
+0x3885fc25e5dd858 di:131 mi:131 do:6209762 ds:11042 ddo:0 dds:0 cdo:0 cds:0 ReBook.Shared.dll
 0x43032f1d071fae0 di:70 mi:70 do:3218812 ds:9701 ddo:0 dds:0 cdo:0 cds:0 ru/Microsoft.Maui.Controls.resources
 0x46eb1581a80c6b0 di:76 mi:76 do:3276943 ds:9676 ddo:0 dds:0 cdo:0 cds:0 vi/Microsoft.Maui.Controls.resources
 0x517ef04e06e9f76 di:23 mi:23 do:564939 ds:24831 ddo:0 dds:0 cdo:0 cds:0 System.Net.Primitives
@@ -62,7 +62,7 @@
 0x355282fc1c909694 di:84 mi:84 do:3382191 ds:8901 ddo:0 dds:0 cdo:0 cds:0 Microsoft.Extensions.Configuration
 0x380134e03b1e160a di:1 mi:1 do:26355 ds:13322 ddo:0 dds:0 cdo:0 cds:0 System.Collections.Immutable.dll
 0x385c17636bb6fe6e di:108 mi:108 do:5427751 ds:5413 ddo:0 dds:0 cdo:0 cds:0 Xamarin.AndroidX.CustomView.dll
-0x39c5b95fabe55767 di:131 mi:131 do:6209762 ds:11041 ddo:0 dds:0 cdo:0 cds:0 ReBook.Shared
+0x39c5b95fabe55767 di:131 mi:131 do:6209762 ds:11042 ddo:0 dds:0 cdo:0 cds:0 ReBook.Shared
 0x3be99b43dd39dd37 di:121 mi:121 do:5748114 ds:6000 ddo:0 dds:0 cdo:0 cds:0 Xamarin.AndroidX.SavedState.SavedState.Android
 0x3c7c495f58ac5ee9 di:128 mi:128 do:6142203 ds:32195 ddo:0 dds:0 cdo:0 cds:0 Xamarin.Kotlin.StdLib
 0x3f6f5914291cdcf7 di:90 mi:90 do:3444283 ds:3003 ddo:0 dds:0 cdo:0 cds:0 Microsoft.Extensions.Hosting.Abstractions
@@ -104,7 +104,7 @@
 0x5f36ccf5c6a57e24 di:40 mi:40 do:1298257 ds:2545 ddo:0 dds:0 cdo:0 cds:0 System.Xml.ReaderWriter.dll
 0x60cd4e33d7e60134 di:129 mi:129 do:6174398 ds:11163 ddo:0 dds:0 cdo:0 cds:0 Xamarin.KotlinX.Coroutines.Core.Jvm
 0x60f62d786afcf130 di:20 mi:20 do:461325 ds:8764 ddo:0 dds:0 cdo:0 cds:0 System.Memory
-0x611f209cfdfb4f8c di:132 mi:132 do:6220803 ds:285581 ddo:0 dds:0 cdo:0 cds:0 ReBook.Maui.dll
+0x611f209cfdfb4f8c di:132 mi:132 do:6220804 ds:285585 ddo:0 dds:0 cdo:0 cds:0 ReBook.Maui.dll
 0x61be8d1299194243 di:96 mi:96 do:4374712 ds:73367 ddo:0 dds:0 cdo:0 cds:0 Microsoft.Maui.Controls.Xaml
 0x61d2cba29557038f di:50 mi:50 do:3025041 ds:9698 ddo:0 dds:0 cdo:0 cds:0 de/Microsoft.Maui.Controls.resources
 0x622eef6f9e59068d di:42 mi:42 do:1303047 ds:943619 ddo:0 dds:0 cdo:0 cds:0 System.Private.CoreLib
@@ -197,7 +197,7 @@
 0xb46be1aa6d4fff93 di:56 mi:56 do:3083158 ds:9705 ddo:0 dds:0 cdo:0 cds:0 hi/Microsoft.Maui.Controls.resources
 0xb477491be13109d8 di:46 mi:46 do:2986314 ds:9685 ddo:0 dds:0 cdo:0 cds:0 ar/Microsoft.Maui.Controls.resources
 0xb4bd7015ecee9d86 di:17 mi:17 do:250962 ds:3947 ddo:0 dds:0 cdo:0 cds:0 System.IO.Pipelines
-0xb5bf749e6886c864 di:132 mi:132 do:6220803 ds:285581 ddo:0 dds:0 cdo:0 cds:0 ReBook.Maui
+0xb5bf749e6886c864 di:132 mi:132 do:6220804 ds:285585 ddo:0 dds:0 cdo:0 cds:0 ReBook.Maui
 0xb5c7fcdafbc67ee4 di:92 mi:92 do:3458528 ds:11903 ddo:0 dds:0 cdo:0 cds:0 Microsoft.Extensions.Logging.Abstractions.dll
 0xb7212c4683a94afe di:12 mi:12 do:178939 ds:6354 ddo:0 dds:0 cdo:0 cds:0 System.Drawing.Primitives
 0xb7b7753d1f319409 di:72 mi:72 do:3238189 ds:9673 ddo:0 dds:0 cdo:0 cds:0 sv/Microsoft.Maui.Controls.resources

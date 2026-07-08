@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReBook.Maui")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+13eb7348e40e2ce1208ba1e9689628bd7dd511a2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+61e9a5adcfeac7682715f9c53abdfaa3172db275")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReBook.Maui")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReBook.Maui")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
