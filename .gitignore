@@ -1,0 +1,84 @@
+## =============================================
+## .NET / Blazor / MAUI - .gitignore
+## =============================================
+
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Rider / JetBrains
+.idea/
+*.DotSettings.user
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =============================================
+# FILES NHẠY CẢM - KHÔNG PUSH LÊN GIT!
+# =============================================
+
+# Appsettings chứa secrets (DB, JWT, SMTP, API keys...)
+# Giữ lại appsettings.json mẫu, bỏ file Development (chứa key thật)
+src/ReBook.Api/appsettings.Development.json
+src/ReBook.Admin/appsettings.Development.json
+
+# Nếu muốn bỏ cả appsettings.json gốc (vì chứa key thật), bỏ comment dòng dưới:
+# src/ReBook.Api/appsettings.json
+# src/ReBook.Admin/appsettings.json
+
+# =============================================
+# UPLOADS - File ảnh người dùng upload
+# =============================================
+src/ReBook.Api/wwwroot/uploads/
+!src/ReBook.Api/wwwroot/uploads/.gitkeep
+
+# =============================================
+# MAUI / Android / iOS
+# =============================================
+*.apk
+*.aab
+*.ipa
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Android
+src/ReBook.Maui/Platforms/Android/google-services.json
+
+# =============================================
+# Entity Framework Migrations (tuỳ chọn)
+# Bỏ comment nếu không muốn track migrations
+# =============================================
+# src/ReBook.Api/Migrations/
+
+# =============================================
+# Temp / Test files
+# =============================================
+*.tmp
+*.temp
+TestResults/
+coverage/
